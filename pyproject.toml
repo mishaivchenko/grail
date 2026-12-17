@@ -5,6 +5,7 @@ description = "Personal, self-hosted, AI-powered product discovery and deal inte
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.168.2",
+    "pydantic-settings>=2.16.4",
     "uvicorn[standard]>=0.58.0",
 ]
 
