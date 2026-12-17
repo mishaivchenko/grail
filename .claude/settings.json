@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.local)",
+      "Edit(.env)",
+      "Edit(.env.local)",
+      "Write(.env)",
+      "Write(.env.local)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in */docs/adr/[0-9][0-9][0-9][0-9]-*.md|docs/adr/[0-9][0-9][0-9][0-9]-*.md) grep -q '^- \\*\\*Status:\\*\\* Accepted' \"$f\" 2>/dev/null && printf '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"This ADR is Accepted and immutable per docs/adr/README.md. Supersede it with a new ADR instead of editing.\"}}' ;; esac; true",
+            "timeout": 10,
+            "statusMessage": "ADR immutability guard"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd=$(jq -r '.tool_input.command // empty'); reason=\"\"; if printf '%s' \"$cmd\" | grep -qE 'git[[:space:]]+push' && printf '%s' \"$cmd\" | grep -qE '(--force|--force-with-lease|(^|[[:space:]])-f([[:space:]]|$))'; then reason=\"Force-push is disallowed on this repo (CONTRIBUTING: no force-push to shared branches).\"; elif printf '%s' \"$cmd\" | grep -qE 'git[[:space:]]+commit'; then br=$(git rev-parse --abbrev-ref HEAD 2>/dev/null); if [ \"$br\" = \"main\" ] || [ \"$br\" = \"master\" ]; then reason=\"Direct commits to the default branch are disallowed; create a type/issue-<n>-slug branch first (CONTRIBUTING).\"; fi; fi; [ -n \"$reason\" ] && printf '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"%s\"}}' \"$reason\" || true",
+            "if": "Bash(git *)",
+            "timeout": 10,
+            "statusMessage": "git branch/force guard"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_response.filePath // .tool_input.file_path // empty'); case \"$f\" in *.py) command -v ruff >/dev/null 2>&1 && ruff format \"$f\" >/dev/null 2>&1 && ruff check --fix \"$f\" >/dev/null 2>&1 ;; esac; true",
+            "timeout": 30,
+            "statusMessage": "ruff autoformat (dormant until ruff installed)"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x scripts/agent-verify.sh ] && scripts/agent-verify.sh || true",
+            "timeout": 180,
+            "statusMessage": "agent-verify: docs now; +ruff/pyright/pytest/import-linter as they land"
+          },
+          {
+            "type": "agent",
+            "prompt": "Documentation-drift check for the Grail repo. Using read-only git, inspect this session's changes (run: git status --porcelain and git diff HEAD). If the changes alter behavior, public contracts, dependencies, module structure, or an accepted architectural decision, but the corresponding docs were NOT updated (docs/ARCHITECTURE.md, docs/DOMAIN_MODEL.md, docs/ROADMAP.md, docs/PRODUCT_VISION.md, or a docs/adr/ entry), concisely list which docs likely need updating and why, and flag if a new or superseding ADR is warranted. If the docs are consistent with the changes, or there are no substantive changes, reply that nothing needs updating. Do not edit any files.",
+            "timeout": 90,
+            "statusMessage": "doc-drift nudge (Haiku)"
+          }
+        ]
+      }
+    ]
+  }
+}
