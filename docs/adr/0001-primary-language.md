@@ -1,6 +1,6 @@
 # ADR-0001: Primary implementation language
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-17
 
 ## Context
