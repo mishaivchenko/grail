@@ -62,6 +62,34 @@ uv run pyright                # strict type checking
 All three commands must exit cleanly (zero errors) before a pull request is opened. See
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §25.2 for the rationale.
 
+## Testing
+
+Run the full test suite with:
+
+```
+uv run pytest
+```
+
+Tests live under `tests/`. The current layout is flat because only one layer of tests exists:
+
+```
+tests/
+├── conftest.py          # shared fixtures (e.g. TestClient)
+└── test_health.py       # health endpoint smoke tests
+```
+
+As the project grows, subdirectories will be introduced when they acquire real responsibility
+(see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §24). The intended future layout is:
+
+- `tests/unit/` — domain invariants, value objects, pure-Python logic; no external services
+- `tests/integration/` — PostgreSQL persistence, migrations, application use cases (Testcontainers)
+- `tests/contract/` — marketplace adapter fixtures and normalization
+- `tests/workflow/` — workflow branching, retry, checkpoint, and cancellation behavior
+- `tests/e2e/` — full user scenarios driven through the HTTP API
+
+Do **not** create a subdirectory until it contains at least one test with real responsibility.
+Document the intended future layout in prose; do not check in empty scaffold directories.
+
 ## Testing expectations
 
 Add or update tests appropriate to the change — unit, integration, adapter contract, workflow,
