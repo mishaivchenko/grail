@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Project documentation
+    url: https://github.com/mishaivchenko/grail/tree/main/docs
+    about: Product vision, domain model, architecture, and roadmap.
+  - name: Contributing and decision process
+    url: https://github.com/mishaivchenko/grail/blob/main/CONTRIBUTING.md
+    about: Workflow, conventions, and how architectural decisions are recorded.

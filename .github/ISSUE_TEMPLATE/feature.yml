@@ -1,0 +1,74 @@
+name: Feature
+description: Propose a bounded unit of user-visible or application functionality.
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep the feature bounded and reviewable. Do not include secrets or sensitive data.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why is this needed? Link relevant documentation, ADRs, or issues.
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: The single outcome this feature delivers.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is included in this change.
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What is explicitly excluded.
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: Verifiable conditions that define done.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: technical-considerations
+    attributes:
+      label: Technical considerations
+      description: Affected modules and boundaries, design notes, risks, open questions.
+    validations:
+      required: false
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Issues, ADRs, or external factors this depends on or blocks.
+    validations:
+      required: false
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation
+      description: How the result will be tested (unit, integration, workflow, e2e, evaluation).
+    validations:
+      required: true
+  - type: textarea
+    id: documentation
+    attributes:
+      label: Documentation implications
+      description: Documentation or ADRs that must be created or updated.
+    validations:
+      required: false

@@ -1,0 +1,64 @@
+name: Research spike
+description: Investigate an unresolved technical question within a time or effort box.
+labels: ["type:spike"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A spike answers a question. It may validly conclude that no investigated option is viable.
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question
+      description: The specific question to answer.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why this matters now and what depends on the answer.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Options or approaches to investigate.
+    validations:
+      required: false
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Evaluation criteria
+      description: How options will be judged.
+    validations:
+      required: true
+  - type: textarea
+    id: experiments
+    attributes:
+      label: Required experiments
+      description: Prototypes, measurements, or tests needed to answer the question.
+    validations:
+      required: false
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Time box, resource limits, or boundaries on the investigation.
+    validations:
+      required: false
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Expected deliverables
+      description: Findings, recommendation, and any follow-up (for example an ADR or feature issue).
+    validations:
+      required: true
+  - type: textarea
+    id: completion
+    attributes:
+      label: Completion criteria
+      description: What makes this spike done.
+    validations:
+      required: true

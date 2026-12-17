@@ -1,0 +1,63 @@
+name: Architecture decision
+description: Research and record a significant architectural decision as an ADR.
+labels: ["type:adr", "area:architecture"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for architecturally significant decisions. See docs/adr/README.md for the
+        process and template. Routine implementation choices do not need an ADR.
+  - type: textarea
+    id: question
+    attributes:
+      label: Architectural question
+      description: The decision to be made, stated as a question.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Situation, constraints, and requirements that force the decision.
+    validations:
+      required: true
+  - type: textarea
+    id: drivers
+    attributes:
+      label: Decision drivers
+      description: The criteria that matter most.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Considered alternatives
+      description: Realistic options to evaluate.
+    validations:
+      required: true
+  - type: textarea
+    id: research
+    attributes:
+      label: Required research
+      description: Investigation or experiments needed before deciding (may link a spike).
+    validations:
+      required: false
+  - type: textarea
+    id: artifact
+    attributes:
+      label: Expected decision artifact
+      description: The ADR number/title to be produced under docs/adr/.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: When this decision work is considered complete.
+      placeholder: |
+        - [ ] ADR written with status Proposed
+        - [ ] Alternatives and consequences documented
+        - [ ] Reviewed and status set (Accepted/Rejected)
+        - [ ] Architecture documentation updated if Accepted
+    validations:
+      required: true
