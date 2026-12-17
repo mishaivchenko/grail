@@ -44,6 +44,24 @@ Use short, imperative commit subjects with a type prefix:
 - No unrelated refactoring; no force-push to shared branches; no auto-merge.
 - Documentation-only changes need only the relevant checklist items.
 
+## Code quality
+
+The project uses [Ruff](https://docs.astral.sh/ruff/) for formatting and linting, and
+[Pyright](https://github.com/microsoft/pyright) for static type checking with strict mode
+applied to first-party code under `src/grail`.
+
+Run these before every commit:
+
+```
+uv run ruff format .          # auto-format
+uv run ruff format --check .  # verify formatting (CI mode)
+uv run ruff check .           # lint
+uv run pyright                # strict type checking
+```
+
+All three commands must exit cleanly (zero errors) before a pull request is opened. See
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §25.2 for the rationale.
+
 ## Testing expectations
 
 Add or update tests appropriate to the change — unit, integration, adapter contract, workflow,
