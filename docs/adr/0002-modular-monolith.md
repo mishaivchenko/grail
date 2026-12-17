@@ -1,6 +1,6 @@
 # ADR-0002: Modular monolith architecture
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-17
 
 ## Context

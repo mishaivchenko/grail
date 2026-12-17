@@ -118,5 +118,8 @@ Related ADRs, issues, documents, and external sources.
 
 | ADR | Title | Status |
 | --- | --- | --- |
-| [0001](0001-primary-language.md) | Primary implementation language | Proposed |
-| [0002](0002-modular-monolith.md) | Modular monolith architecture | Proposed |
+| [0001](0001-primary-language.md) | Primary implementation language | Accepted |
+| [0002](0002-modular-monolith.md) | Modular monolith architecture | Accepted |
+| [0003](0003-primary-persistence.md) | Primary persistence | Accepted |
+| 0004 | Module dependency and boundary rules | _reserved — not yet written_ |
+| [0005](0005-marketplace-data-acquisition.md) | Marketplace data acquisition — deterministic adapters, not model-as-retriever | Accepted |
