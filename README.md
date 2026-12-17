@@ -95,6 +95,9 @@ choices.
 
 ## Running the API
 
+For the full clean-clone-to-running walkthrough (setup, run, test, and quality
+checks), see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). The quick version:
+
 ```bash
 # Start the development server on port 8000
 uv run uvicorn grail.interfaces.http.app:app --reload
@@ -157,6 +160,7 @@ milestones M1–M13; nothing here should be read as currently available function
 | [docs/DOMAIN_MODEL.md](docs/DOMAIN_MODEL.md) | Ubiquitous language, bounded contexts, invariants |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture and technical decisions |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Milestones M0–M13 and sequencing |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Local development workflow: setup, run, test, quality |
 | [docs/adr/](docs/adr/) | Architecture Decision Records and their lifecycle |
 | [AGENTS.md](AGENTS.md) | Engineering contract for coding agents |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |

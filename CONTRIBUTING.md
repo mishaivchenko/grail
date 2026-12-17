@@ -8,6 +8,10 @@ both). Where this guide and AGENTS.md overlap, AGENTS.md holds the detail.
 
 ## Development workflow
 
+For setting up a local environment and running the application, tests, and quality
+checks from a clean clone, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). The
+contribution process itself is:
+
 1. Pick or create a GitHub issue; confirm it meets the Definition of Ready (below).
 2. Create a branch from the default branch.
 3. Make focused, issue-scoped changes with meaningful commits.
@@ -61,6 +65,13 @@ uv run pyright                # strict type checking
 
 All three commands must exit cleanly (zero errors) before a pull request is opened. See
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §25.2 for the rationale.
+
+Alternatively, run the single aggregate check that CI runs — it wraps formatting,
+linting, typing, tests, and documentation consistency:
+
+```
+uv run bash scripts/agent-verify.sh
+```
 
 ## Testing
 
