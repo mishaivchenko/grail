@@ -93,9 +93,26 @@ See [ADR-0001](docs/adr/0001-primary-language.md) and
 [ADR-0002](docs/adr/0002-modular-monolith.md) for the reasoning behind the two foundational
 choices.
 
+## Running the API
+
+```bash
+# Start the development server on port 8000
+uv run uvicorn grail.interfaces.http.app:app --reload
+
+# Health check
+curl http://localhost:8000/health
+# → {"status":"ok"}
+```
+
+## Running the tests
+
+```bash
+uv run pytest -q
+```
+
 ## Capabilities
 
-**Implemented:** none yet — the application has not been initialized.
+**Implemented:** `GET /health` — process liveness endpoint.
 
 **Planned (see [`docs/ROADMAP.md`](docs/ROADMAP.md)):** persistent search management, a
 deterministic search pipeline, marketplace integration, reliable background execution, an
