@@ -110,6 +110,24 @@ curl http://localhost:8000/health
 uv run pytest -q
 ```
 
+## Configuration
+
+Configuration is loaded from environment variables at startup.  Copy
+`.env.example` to `.env` and adjust values as needed; `.env` is git-ignored and
+must never contain real secrets.
+
+All variables use the `GRAIL_` prefix.
+
+| Variable | Default | Allowed values | Purpose |
+| --- | --- | --- | --- |
+| `GRAIL_APP_NAME` | `Grail` | any string | Human-readable name shown in API docs |
+| `GRAIL_ENVIRONMENT` | `development` | `development` \| `staging` \| `production` | Deployment environment |
+| `GRAIL_LOG_LEVEL` | `INFO` | `DEBUG` \| `INFO` \| `WARNING` \| `ERROR` \| `CRITICAL` | Minimum log level |
+| `GRAIL_DATABASE_URL` | *(unset)* | SQLAlchemy URL | PostgreSQL connection URL — required once persistence is introduced |
+
+Invalid or missing required values cause an explicit validation error at startup
+(see [docs/ARCHITECTURE.md §26.2](docs/ARCHITECTURE.md)).
+
 ## Capabilities
 
 **Implemented:** `GET /health` — process liveness endpoint.
