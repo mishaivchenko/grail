@@ -72,6 +72,7 @@ Missing, ambiguous, contradictory, or inaccessible information must not be conve
 
 3. Domain Overview
 
+```mermaid
 flowchart TD
     Profile[Buyer Profile]
     Inventory[Personal Inventory]
@@ -105,6 +106,7 @@ flowchart TD
     Assessment --> Recommendation
     Recommendation --> Feedback
     Feedback --> Profile
+```
 
 This diagram represents conceptual relationships rather than implementation dependencies.
 
@@ -315,6 +317,7 @@ The intent type describes the purchasing objective rather than the execution mec
 
 7.2. SearchIntent Lifecycle
 
+```mermaid
 stateDiagram-v2
     [*] --> Draft
     Draft --> Active
@@ -327,6 +330,7 @@ stateDiagram-v2
     Paused --> Cancelled
     Completed --> [*]
     Cancelled --> [*]
+```
 
 Definitions:
 
@@ -836,6 +840,7 @@ Discovery candidates do not necessarily have associated listings.
 
 11.3. Discovery Lifecycle
 
+```mermaid
 stateDiagram-v2
     [*] --> Proposed
     Proposed --> Accepted
@@ -846,6 +851,7 @@ stateDiagram-v2
     Promoted --> [*]
     Rejected --> [*]
     Expired --> [*]
+```
 
 Promotion may result in:
 
@@ -896,6 +902,7 @@ Recommendations that fail availability requirements may remain accessible as res
 
 12.3. Recommendation Lifecycle
 
+```mermaid
 stateDiagram-v2
     [*] --> Candidate
     Candidate --> Eligible
@@ -907,6 +914,7 @@ stateDiagram-v2
     Suppressed --> [*]
     Expired --> [*]
     Superseded --> [*]
+```
 
 User reactions are recorded separately as feedback.
 
@@ -1439,73 +1447,28 @@ The conceptual domain model must not become a requirement to implement every ent
 
 23. Example End-to-End Scenario
 
-A buyer wants to replace an existing lightweight down jacket.
+A buyer wants to replace an existing lightweight down jacket. The flow below runs an intent through the domain into a recommendation and feedback.
 
-Step 1 — Intent
+```mermaid
+sequenceDiagram
+    actor B as Buyer
+    participant G as Grail
+    B->>G: Intent — premium light down jacket, size L, replace Rab Zero G
+    G->>G: Strategy — candidates, alternative makers, multilingual queries
+    G->>G: Discovery — many queries resolve to one listing identity
+    G->>G: Observation — price, description, size, condition, availability
+    G->>G: Identification — proposes a product (exact model uncertain)
+    G->>G: Assessment — size, preferences, market comparison, costs, confidence
+    G->>G: Verification — availability confirmed (model still uncertain)
+    G-->>B: Recommendation — attractive, uncertainty shown explicitly
+    B->>G: Feedback — rejects on design
+    G->>G: May propose a design preference
+```
 
-The buyer creates a search intention:
+Two rules the scenario preserves:
 
-Find a premium lightweight down jacket in size L, preferably from a lesser-known manufacturer, suitable as a replacement for Rab Zero G.
-
-Step 2 — Strategy
-
-The system generates a search strategy containing:
-
-* Relevant product candidates.
-* Alternative manufacturers.
-* Multilingual search terms.
-* Marketplace-specific queries.
-
-Step 3 — Discovery
-
-Multiple queries discover the same listing.
-
-The system creates one listing identity and preserves the relationships to the corresponding search results.
-
-Step 4 — Observation
-
-The system records:
-
-* Asking price.
-* Seller-provided description.
-* Reported size.
-* Product condition.
-* Availability information.
-
-Step 5 — Identification
-
-The system proposes a product identity.
-
-The exact model remains uncertain because the seller has not provided a complete product identifier.
-
-Step 6 — Assessment
-
-The opportunity is evaluated against:
-
-* Mandatory size requirements.
-* Product characteristics.
-* Buyer preferences.
-* Available market comparisons.
-* Known purchasing costs.
-* Identification confidence.
-
-Step 7 — Verification
-
-The system verifies the listing’s observable availability.
-
-The verification succeeds, but the exact product model remains uncertain.
-
-Step 8 — Recommendation
-
-The opportunity is presented as potentially attractive, with the identification uncertainty clearly communicated.
-
-Step 9 — Feedback
-
-The buyer rejects the opportunity because of its design.
-
-The system records the feedback.
-
-A possible design preference may subsequently be proposed without silently changing existing mandatory requirements.
+* Uncertainty is carried, not hidden — the product stays uncertain through the recommendation.
+* Feedback does not silently become a requirement — a design preference may be proposed, but existing mandatory requirements stay unchanged.
 
 24. Open Domain Questions
 

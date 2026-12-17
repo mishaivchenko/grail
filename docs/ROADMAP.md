@@ -110,6 +110,7 @@ Independent research and implementation issues may be executed in parallel where
 
 4. Milestone Dependencies
 
+```mermaid
 flowchart TD
     M0[M0 Engineering Foundation]
     M1[M1 Technical Research]
@@ -143,6 +144,7 @@ flowchart TD
     M10 --> M13
     M11 --> M13
     M12 --> M13
+```
 
 The dependency graph defines major capability prerequisites.
 
@@ -402,6 +404,7 @@ M3-16	Establish fixture-based end-to-end tests
 
 Reference Workflow
 
+```mermaid
 flowchart LR
     Intent[Search Intent]
     Strategy[Search Strategy]
@@ -416,6 +419,7 @@ flowchart LR
     Listings --> Filter
     Filter --> Verify
     Verify --> Results
+```
 
 Acceptance Criteria
 
@@ -725,6 +729,7 @@ M7-20	Evaluate dedicated workflow engine adoption criteria
 
 Reference Workflow
 
+```mermaid
 flowchart TD
     Intent[Validated Search Intent]
     Planner[Search Planner Agent]
@@ -745,6 +750,7 @@ flowchart TD
     Identify --> Validate
     Validate --> Persist
     Persist --> Complete
+```
 
 Acceptance Criteria
 
@@ -817,6 +823,7 @@ M8-23	Establish deal assessment evaluation dataset
 
 Reference Workflow
 
+```mermaid
 flowchart TD
     Candidate[Relevant Listing]
     Identify[Identify Product]
@@ -838,6 +845,7 @@ flowchart TD
     Verify --> Eligible
     Eligible -->|Yes| Recommend
     Eligible -->|No| Suppress
+```
 
 Acceptance Criteria
 
@@ -915,21 +923,23 @@ MVP Acceptance Scenario
 
 The buyer creates a purchasing intention once.
 
-Grail subsequently:
+Grail subsequently runs this cycle:
 
-1. Executes searches periodically.
-2. Discovers relevant new listings.
-3. Normalizes and persists observations.
-4. Applies mandatory constraints.
-5. Identifies products where possible.
-6. Reuses existing product knowledge.
-7. Performs bounded research when needed.
-8. Evaluates purchasing opportunities.
-9. Verifies observable availability.
-10. Delivers or exposes recommendations.
-11. Suppresses unchanged duplicate recommendations.
-12. Records feedback.
-13. Recovers from temporary operational failures.
+```mermaid
+flowchart TD
+    I[Buyer creates a purchasing intention once] --> S[Search periodically]
+    S --> D[Discover new listings]
+    D --> P[Normalize and persist observations]
+    P --> C[Apply mandatory constraints]
+    C --> ID[Identify products where possible]
+    ID --> K[Reuse product knowledge; research only when needed]
+    K --> E[Evaluate opportunities]
+    E --> V[Verify observable availability]
+    V --> R[Deliver recommendations; suppress duplicates]
+    R --> F[Record feedback]
+    F -->|next cycle| S
+    S -.->|on temporary failure| X[Recover and resume] -.-> S
+```
 
 Release Gate
 
@@ -990,6 +1000,7 @@ M10-15	Measure discovery usefulness through user feedback
 
 Reference Discovery Workflow
 
+```mermaid
 flowchart TD
     Profile[Buyer Context]
     Objective[Discovery Objective]
@@ -1011,6 +1022,7 @@ flowchart TD
     Policy -->|Requires approval| Review
     Review -->|Approved| Search
     Search --> Monitor
+```
 
 Acceptance Criteria
 
@@ -1495,6 +1507,7 @@ Unrelated refactoring should generally be separated from functional changes.
 
 Coding agents are expected to operate within explicit issue boundaries.
 
+```mermaid
 flowchart TD
     Issue[GitHub Issue]
     Context[Load Relevant Project Context]
@@ -1518,6 +1531,7 @@ flowchart TD
     AgentReview --> PR
     PR --> Human
     Human --> Merge
+```
 
 27.1. Planning
 
@@ -1775,6 +1789,58 @@ Planning Outcome
 Milestone completion should result in a concise retrospective and updated roadmap where necessary.
 
 33. Initial Execution Plan
+
+Execution Revision — 2026-12-17
+
+The near-term sequence below refines (and takes precedence over) the original iteration outline
+for the first release. It applies the project's own principles — working software first,
+deterministic first, progressive complexity — to a single-operator reality, with "a genuinely
+useful personal tool" as the tie-breaker when goals conflict. It does not change the long-term
+milestone map (M1–M13) or the dependency graph in §4; it re-sequences and right-sizes the path to
+a first useful release.
+
+Guiding decisions (captured as ADRs):
+
+* Deterministic adapters acquire listing facts; language models only interpret already-retrieved
+  data. See ADR-0005. The staleness of a "let the model search" approach is structural, so it is
+  not used for retrieval.
+* PostgreSQL is the single primary store from the start. See ADR-0003.
+* Execution starts minimal: one background process (scheduler + worker combined) with a durable
+  jobs table and simple retry — no lease-based concurrent claiming, no `SKIP LOCKED`, no multiple
+  workers until a second worker is actually justified. The full M5 machinery is deferred.
+* The model-provider gateway defaults to a reliable cloud model when intelligence work begins
+  (after v1); the local Kimi runtime is validated in parallel and adopted behind the same gateway
+  once proven. See ARCHITECTURE §15.
+
+First release target — v1 "Deterministic Monitor" (no AI):
+
+A single owner defines persistent searches; Grail runs them on a schedule against one real source
+(OLX), deduplicates against history, and pushes only genuinely new or meaningfully changed
+listings to Telegram. This corresponds to M2 + the deterministic core of M3 + M4 + a minimal slice
+of M5, plus an early slice of Telegram delivery from M12. The AI milestones (M6–M8) are
+intentionally deferred until this deterministic tool is working and used.
+
+Revised near-term sequence:
+
+1. Thin M0 — `uv`, Ruff, Pyright, pytest, and acceptance of the foundational ADRs. Defer the
+   FastAPI health app, configuration, CI, and workflow docs until a step actually needs them.
+2. OLX retrieval spike — the first real code after M0 and the gate on the Critical access risk:
+   can real OLX listings be retrieved by permitted, maintainable means with stable identifiers,
+   prices, and an availability signal? The spike is written to production quality and becomes the
+   seed of the real adapter. If it fails, revisit product shape before building the pipeline.
+3. v1 build — search intents and persistence (M2); normalization, stable listing identity,
+   deduplication, observation history, and availability (deterministic core of M3); the real OLX
+   adapter (M4); minimal single-loop execution and scheduling (reduced M5); Telegram push and a
+   minimal REST surface behind application use cases.
+4. After v1 — introduce intelligence deliberately (M6–M8): product identification, deal
+   assessment, and evidence-supported recommendations, cloud-model-first behind the gateway.
+
+Deferred detail decisions (resolved during the build, with code in hand rather than
+speculatively): OLX spike success criteria; OLX listing identity strategy (external id vs URL
+normalization); OLX availability-verification method; the "meaningful change" rule that re-notifies
+(new listing, price drop threshold, availability change); notification de-duplication and
+suppression; default schedule frequency; Telegram private-chat binding; and retention of raw
+source content and evidence.
 
 The first development iteration should remain deliberately small.
 

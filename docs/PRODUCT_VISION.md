@@ -16,6 +16,20 @@ Grail does not simply search for products. It develops an understanding of what 
 
 Its ultimate purpose is to reduce the time, effort, and uncertainty involved in finding exceptional products while enabling more informed purchasing decisions.
 
+Grail at a glance:
+
+```mermaid
+flowchart LR
+    Owner([Owner]) -->|describes intent once| Intent[Persistent Search Intent]
+    Intent --> Monitor{{Continuous Monitoring}}
+    Monitor -->|on a schedule| Sources[(Marketplaces<br/>OLX, Shafa, retailers)]
+    Sources --> Pipeline[Deterministic pipeline<br/>normalize, dedupe, verify availability]
+    Pipeline --> AI[Bounded AI<br/>identify, value, assess the deal]
+    AI --> Reco[A few high-quality recommendations]
+    Reco -->|only new or better| Owner
+    Owner -->|feedback| Intent
+```
+
 2. Problem Statement
 
 Online marketplaces and retail platforms contain a vast number of potentially valuable products. However, discovering them requires significant manual effort.

@@ -165,6 +165,7 @@ Agents must not independently expand their permissions, purchasing authority, ex
 
 4. System Context
 
+```mermaid
 flowchart LR
     User[Buyer]
     subgraph Grail
@@ -186,6 +187,7 @@ flowchart LR
     Intelligence --> Research[External Research Sources]
     Execution --> Notifications[Notification Channels]
     Notifications --> User
+```
 
 Grail acts as an intelligence and monitoring layer.
 
@@ -228,6 +230,7 @@ Framework selection must remain subject to compatibility, maintenance, licensing
 
 6. Logical Architecture
 
+```mermaid
 flowchart TB
     subgraph Interfaces
         REST[REST API]
@@ -278,6 +281,7 @@ flowchart TB
     Infrastructure -. Implements ports .-> Application
     Infrastructure -. Implements ports .-> Execution
     Infrastructure -. Implements ports .-> Intelligence
+```
 
 The diagram describes logical runtime collaboration.
 
@@ -328,9 +332,10 @@ Multiple workers may eventually operate concurrently.
 
 7.4. Deployment Topology
 
+```mermaid
 flowchart TB
     User[User or External Client]
-    subgraph Host[Self-hosted Host]
+    subgraph Host["Self-hosted Host"]
         API[API Process]
         Scheduler[Scheduler Process]
         Worker[Worker Process]
@@ -346,6 +351,7 @@ flowchart TB
     Worker --> Local
     Worker --> Remote
     Worker --> Sources
+```
 
 All runtime roles may initially share a single container image with different entry points.
 
@@ -527,6 +533,7 @@ Simple modules do not require every architectural layer to exist as a separate d
 
 10.2. Dependency Direction
 
+```mermaid
 flowchart TD
     Bootstrap[Composition Root]
     Transport[Transport Interfaces]
@@ -541,6 +548,7 @@ flowchart TD
     Workflows --> Application
     Infrastructure --> Application
     Application --> Domain
+```
 
 10.3. Dependency Injection
 
@@ -818,6 +826,7 @@ A workflow must not bypass domain invariants.
 
 13.2. Initial Search Workflow
 
+```mermaid
 flowchart TD
     Start[Load Search Intent]
     Validate[Validate Execution Eligibility]
@@ -840,6 +849,7 @@ flowchart TD
     Verify --> Assess
     Assess --> Recommend
     Recommend --> Complete
+```
 
 The first version may use manually defined search strategies and deterministic relevance assessment.
 
@@ -847,6 +857,7 @@ AI components should be introduced incrementally.
 
 13.3. Intelligent Search Workflow
 
+```mermaid
 flowchart TD
     Intent[Search Intent]
     Planner[Search Planner Agent]
@@ -878,6 +889,7 @@ flowchart TD
     Assess --> VerifyFinal
     VerifyFinal --> Eligibility
     Eligibility --> Notify
+```
 
 The workflow should avoid expensive research for listings that fail inexpensive deterministic checks.
 
@@ -956,6 +968,7 @@ Agents should return structured outputs rather than relying exclusively on unstr
 
 14.4. Agent Execution Boundary
 
+```mermaid
 flowchart LR
     Workflow[Workflow]
     Input[Typed Input]
@@ -974,6 +987,7 @@ flowchart LR
     Output --> Validation
     Validation --> UseCase
     UseCase --> Domain
+```
 
 Agent outputs must be validated before becoming accepted domain decisions.
 
