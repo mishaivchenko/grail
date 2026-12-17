@@ -35,3 +35,12 @@ pythonVersion = "3.13"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = ["-ra", "-q", "--strict-markers", "--strict-config"]
+filterwarnings = [
+    "error",
+    # fastapi.testclient re-exports starlette's TestClient which emits a benign
+    # deprecation warning about httpx vs httpx2 at import time.  Suppress it here
+    # rather than letting it pollute every test run; revisit when FastAPI ships
+    # httpx2 support.
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
