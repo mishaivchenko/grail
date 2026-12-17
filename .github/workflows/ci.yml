@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    name: Quality checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Python 3.13 is resolved from .python-version; uv manages the toolchain.
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      # Single source of truth: the exact aggregate the Stop hook runs locally,
+      # so CI verifies literally the same checks (format, lint, types, tests,
+      # docs, and any tooling that activates as it lands). See scripts/agent-verify.sh.
+      - name: Run checks
+        run: uv run bash scripts/agent-verify.sh
