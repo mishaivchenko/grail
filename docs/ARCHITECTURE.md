@@ -4,7 +4,7 @@ Metadata	Value
 Version	0.1.0
 Status	Draft
 Last updated	2026-12-17
-Related documents	PRODUCT_VISION.md, DOMAIN_MODEL.md
+Related documents	PRODUCT_VISION.md, DOMAIN_MODEL.md, adr/README.md
 Architecture style	Modular Monolith
 Deployment strategy	Self-hosted first
 
@@ -73,7 +73,7 @@ Commercial-scale infrastructure is not an initial requirement.
 
 3.1. Modular Monolith First
 
-Grail will initially be implemented as a modular monolith.
+Grail will initially be implemented as a modular monolith (accepted decision — see ADR-0002 in docs/adr/).
 
 Business capabilities will be separated into logical modules with explicit interfaces.
 
@@ -193,7 +193,7 @@ It does not own external marketplace transactions, seller accounts, payments, or
 
 5. Technology Stack
 
-The following technology choices are proposed for the initial implementation.
+The following technology choices support the initial implementation. The primary language (Python) and primary persistence (PostgreSQL) are fixed by accepted decisions — see ADR-0001 and ADR-0003 in docs/adr/. The remaining choices are proposed and subject to compatibility validation during project initialization.
 
 Concern	Proposed Technology
 Primary language	Python
@@ -558,7 +558,7 @@ Object construction and infrastructure wiring should be centralized within compo
 
 11.1. Primary Database
 
-PostgreSQL is proposed as the primary persistent storage system.
+PostgreSQL is the primary persistent storage system, fixed by an accepted decision (see ADR-0003 in docs/adr/).
 
 It should initially store:
 
@@ -1980,25 +1980,25 @@ Infrastructure evolution should follow actual operational requirements.
 
 28. Architecture Decision Records
 
-The following ADRs are proposed.
+Architectural decisions are recorded as Architecture Decision Records under docs/adr/; see docs/adr/README.md for the index, statuses, and process. Accepted ADRs are binding and this document reflects them. Identifiers listed below that are not yet accepted are planned and will be written and reviewed as the corresponding work is researched.
 
-ADR	Decision
-ADR-0001	Select Python as the primary implementation language
-ADR-0002	Adopt modular monolith architecture
-ADR-0003	Adopt PostgreSQL as primary persistence
-ADR-0004	Establish module dependency and boundary rules
-ADR-0005	Define marketplace integration strategy
-ADR-0006	Define durable background execution strategy
-ADR-0007	Select initial agent framework
-ADR-0008	Define model provider integration boundary
-ADR-0009	Define evidence and historical observation persistence
-ADR-0010	Define agent execution and autonomy policies
-ADR-0011	Define self-hosted deployment strategy
-ADR-0012	Define security and external content trust boundaries
+ADR	Decision	Status
+ADR-0001	Select Python as the primary implementation language	Accepted
+ADR-0002	Adopt modular monolith architecture	Accepted
+ADR-0003	Adopt PostgreSQL as primary persistence	Accepted
+ADR-0004	Establish module dependency and boundary rules	Reserved — not yet written
+ADR-0005	Marketplace data acquisition — deterministic adapters, not model-as-retriever	Accepted
+ADR-0006	Define durable background execution strategy	Planned
+ADR-0007	Select initial agent framework	Planned
+ADR-0008	Define model provider integration boundary	Planned
+ADR-0009	Define evidence and historical observation persistence	Planned
+ADR-0010	Define agent execution and autonomy policies	Planned
+ADR-0011	Define self-hosted deployment strategy	Planned
+ADR-0012	Define security and external content trust boundaries	Planned
 
 ADRs should be created when the corresponding decision is researched and accepted.
 
-Proposed ADR identifiers do not imply that decisions have already been finalized.
+A planned identifier does not imply the decision is finalized; consult the ADR index for current status.
 
 29. Architectural Risks
 
