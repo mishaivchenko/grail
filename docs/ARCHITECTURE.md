@@ -2002,13 +2002,16 @@ ADR-0002	Adopt modular monolith architecture	Accepted
 ADR-0003	Adopt PostgreSQL as primary persistence	Accepted
 ADR-0004	Establish module dependency and boundary rules	Reserved — not yet written
 ADR-0005	Marketplace data acquisition — deterministic adapters, not model-as-retriever	Accepted
-ADR-0006	Define durable background execution strategy	Planned
-ADR-0007	Select initial agent framework	Planned
-ADR-0008	Define model provider integration boundary	Planned
-ADR-0009	Define evidence and historical observation persistence	Planned
-ADR-0010	Define agent execution and autonomy policies	Planned
-ADR-0011	Define self-hosted deployment strategy	Planned
-ADR-0012	Define security and external content trust boundaries	Planned
+ADR-0006	Autonomous development factory — authority boundaries and merge governance	Accepted
+ADR-0007	Model integration boundary — interpretation behind validation, never fact acquisition	Accepted
+ADR-0008	Persistence strategy confirmed for M1	Accepted
+ADR-0009	Initial marketplace integration — OLX via permitted public listing pages, ToS risk accepted	Accepted
+ADR-0010	Define durable background execution strategy	Planned
+ADR-0011	Select initial agent framework	Planned
+ADR-0012	Define agent execution and autonomy policies	Planned
+ADR-0013	Define self-hosted deployment strategy	Planned
+ADR-0014	Define security and external content trust boundaries	Planned
+ADR-0015	Define evidence and historical observation persistence	Planned
 
 ADRs should be created when the corresponding decision is researched and accepted.
 
