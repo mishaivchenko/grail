@@ -13,7 +13,7 @@
 This note records the permitted methods for accessing Shafa (`shafa.ua`) listing data and
 evaluates them against the research requirements in ROADMAP §6. It supports the comparative
 [source-capability matrix](source-capability-matrix.md) (#25) and, by extension, the initial
-marketplace-integration decision (#33 / ADR-0006).
+marketplace-integration decision (#33 / ADR-0009).
 
 Per [ADR-0005](../adr/0005-marketplace-data-acquisition.md), deterministic adapters — not a
 language model — acquire listing facts. The question here is narrow: *can Shafa be accessed by a

@@ -149,7 +149,7 @@ in `tests/adapters/olx/`. The client enforces the robots posture in code (refuse
 3. **Hold the fallbacks ready.** If anti-bot blocking escalates, revisit the conservative
    forks (OLX written consent; source-mix reconsideration per ADR-0005) — this note's
    evidence supports either.
-4. **Record the access decision in an ADR** (proposed ADR-0006) so the robots-vs-ToS
+4. **Record the access decision in an ADR** (proposed ADR-0009) so the robots-vs-ToS
    trade-off is explicit and revisitable.
 
 ## Remaining risks & gaps
@@ -168,7 +168,7 @@ in `tests/adapters/olx/`. The client enforces the robots posture in code (refuse
 - **Decision needed (this note's blocker):** choose the permission path — (a) seek OLX written
   consent/agreement, (b) reframe sources per ADR-0005 reconsideration, or (c) proceed with
   robots-permitted public access accepting the ToS/anti-bot risk explicitly.
-- **Proposed ADR-0006:** "Permitted marketplace access strategy" — records the chosen path and the
+- **Proposed ADR-0009:** "Permitted marketplace access strategy" — records the chosen path and the
   robots-vs-ToS tension.
 - **M1 impact:** M1-01 ("Research permitted OLX data access methods") is addressed by this note;
   M1 cannot assume an OLX adapter is buildable until the permission decision lands.

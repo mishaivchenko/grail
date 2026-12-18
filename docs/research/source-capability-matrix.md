@@ -6,12 +6,12 @@
 | Milestone | M1 — Feasibility and Technical Research |
 | Columns derived from | [ROADMAP.md](../ROADMAP.md) §6 "Marketplace Research Requirements" |
 | Consolidates | [#22](https://github.com/mishaivchenko/grail/issues/22) (OLX), [#23](https://github.com/mishaivchenko/grail/issues/23) (Shafa), [#24](https://github.com/mishaivchenko/grail/issues/24) (alternatives), [#26](https://github.com/mishaivchenko/grail/issues/26) (identity/availability) |
-| Related | [ADR-0005](../adr/0005-marketplace-data-acquisition.md); feeds [#33](https://github.com/mishaivchenko/grail/issues/33) / ADR-0006 (initial integration) |
+| Related | [ADR-0005](../adr/0005-marketplace-data-acquisition.md); feeds [#33](https://github.com/mishaivchenko/grail/issues/33) / ADR-0009 (initial integration) |
 
 ## 1. Purpose and the selected source
 
 This matrix consolidates the M1 source research into one comparable view so the initial
-marketplace-integration decision (#33 / ADR-0006) can be made on evidence, as required by
+marketplace-integration decision (#33 / ADR-0009) can be made on evidence, as required by
 ROADMAP §6.
 
 **OLX is the selected initial source.** It is the only surveyed source that combines the target
@@ -19,7 +19,7 @@ Ukrainian market (PRODUCT_VISION §9), robots-permitted listing pages with usabl
 structured data (JSON-LD), stable per-listing identifiers, price, and an availability signal — and
 a working retrieval prototype already exists (#22, building on the closed spike #11). OLX's ToS
 prohibits aggregation; **that risk is explicitly accepted** for the initial single-operator release
-(ROADMAP §33) and is recorded in #33 / ADR-0006. The other rows exist to show *why* OLX is the
+(ROADMAP §33) and is recorded in #33 / ADR-0009. The other rows exist to show *why* OLX is the
 pragmatic choice and to inform later expansion, not to reopen the decision.
 
 Per [ADR-0005](../adr/0005-marketplace-data-acquisition.md), deterministic adapters acquire listing
@@ -73,4 +73,4 @@ off-centre, and the on-centre options are not permitted.
 - [ADR-0005](../adr/0005-marketplace-data-acquisition.md) — deterministic adapters acquire listing facts
 - [shafa-access-methods.md](shafa-access-methods.md) — Shafa access note (#23)
 - [alternative-sources.md](alternative-sources.md) — alternative-source survey (#24)
-- [#22](https://github.com/mishaivchenko/grail/issues/22) (OLX), [#26](https://github.com/mishaivchenko/grail/issues/26) (identity/availability), [#33](https://github.com/mishaivchenko/grail/issues/33) / ADR-0006 (initial integration)
+- [#22](https://github.com/mishaivchenko/grail/issues/22) (OLX), [#26](https://github.com/mishaivchenko/grail/issues/26) (identity/availability), [#33](https://github.com/mishaivchenko/grail/issues/33) / ADR-0009 (initial integration)

@@ -11,7 +11,7 @@
 ## 1. Purpose
 
 This note surveys marketplace and retailer sources **beyond OLX and Shafa**, so that the initial
-source choice (#33 / ADR-0006) and later expansion are informed by more than one option. It reduces
+source choice (#33 / ADR-0009) and later expansion are informed by more than one option. It reduces
 the Critical marketplace-access risk (ROADMAP §30) by establishing where permitted, maintainable
 buyer-side access actually exists.
 
@@ -75,7 +75,7 @@ concrete need appears.
 are **blocked**. The cleanly-permitted routes (eBay, UA retail feeds) are a weaker thematic match
 (cross-border, or new retail stock). This is why OLX — permitted listing pages with usable JSON-LD,
 in the target Ukrainian market — remains the pragmatic initial choice despite its own accepted ToS
-risk (see the [matrix](source-capability-matrix.md) and #33 / ADR-0006).
+risk (see the [matrix](source-capability-matrix.md) and #33 / ADR-0009).
 
 ## 4. Research-requirements assessment (ROADMAP §6)
 
@@ -90,7 +90,7 @@ risk (see the [matrix](source-capability-matrix.md) and #33 / ADR-0006).
 
 ## 5. Recommendations and follow-ups
 
-- Keep **OLX** as the initial source (#33 / ADR-0006); its posture and prototype are documented in
+- Keep **OLX** as the initial source (#33 / ADR-0009); its posture and prototype are documented in
   [#22](https://github.com/mishaivchenko/grail/issues/22) and the [matrix](source-capability-matrix.md).
 - Treat **eBay Browse API** and **UA retail YML/XML feeds** as the primary expansion candidates;
   promote either to a dedicated spike when a concrete cross-border or price-monitoring need appears.

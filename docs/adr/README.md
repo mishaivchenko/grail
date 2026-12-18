@@ -126,3 +126,4 @@ Related ADRs, issues, documents, and external sources.
 | [0006](0006-autonomous-development-factory.md) | Autonomous development factory — authority boundaries and merge governance | Accepted |
 | [0007](0007-model-integration-boundary.md) | Model integration boundary — interpretation behind validation, never fact acquisition | Accepted |
 | [0008](0008-persistence-strategy-confirmed.md) | Persistence strategy confirmed for M1 | Accepted |
+| [0009](0009-initial-marketplace-integration.md) | Initial marketplace integration — OLX via permitted public listing pages, ToS risk accepted | Accepted |
