@@ -161,6 +161,7 @@ milestones M1–M13; nothing here should be read as currently available function
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture and technical decisions |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Milestones M0–M13 and sequencing |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Local development workflow: setup, run, test, quality |
+| [docs/UI_PROTOTYPE.md](docs/UI_PROTOTYPE.md) | Raw, exploratory UI direction: the two-surface interaction model |
 | [docs/adr/](docs/adr/) | Architecture Decision Records and their lifecycle |
 | [AGENTS.md](AGENTS.md) | Engineering contract for coding agents |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |
