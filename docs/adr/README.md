@@ -123,3 +123,4 @@ Related ADRs, issues, documents, and external sources.
 | [0003](0003-primary-persistence.md) | Primary persistence | Accepted |
 | 0004 | Module dependency and boundary rules | _reserved — not yet written_ |
 | [0005](0005-marketplace-data-acquisition.md) | Marketplace data acquisition — deterministic adapters, not model-as-retriever | Accepted |
+| [0007](0007-model-integration-boundary.md) | Model integration boundary — interpretation behind validation, never fact acquisition | Accepted |
