@@ -35,6 +35,12 @@ class Settings(BaseSettings):
                         Required once persistence is introduced; ``None``
                         is accepted during early development before the
                         database layer exists.
+        model_base_url: Root of the OpenAI-compatible inference endpoint the
+                        model gateway talks to (ARCHITECTURE.md §15).  Defaults
+                        to a local Ollama runtime.
+        model_id:       Model identifier requested from that endpoint.
+        model_api_key:  Bearer token for the endpoint.  Optional; local
+                        runtimes typically need none.
     """
 
     model_config = SettingsConfigDict(
@@ -52,6 +58,13 @@ class Settings(BaseSettings):
     # Placeholder — database configuration is out of scope for M0.
     # Set to a valid PostgreSQL URL before enabling persistence.
     database_url: str | None = None
+
+    # Model gateway (ARCHITECTURE.md §15) — provider-independent boundary over
+    # an OpenAI-compatible endpoint.  Defaults target a local Ollama/Qwen
+    # runtime so development needs no remote provider or secret.
+    model_base_url: str = "http://127.0.0.1:11434/v1"
+    model_id: str = "qwen3:4b-instruct"
+    model_api_key: str | None = None
 
 
 @lru_cache
