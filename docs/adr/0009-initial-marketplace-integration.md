@@ -1,4 +1,4 @@
-# ADR-0006: Initial marketplace integration — OLX via permitted public listing pages, ToS risk accepted
+# ADR-0009: Initial marketplace integration — OLX via permitted public listing pages, ToS risk accepted
 
 - **Status:** Accepted
 - **Date:** 2026-12-18
