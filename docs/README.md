@@ -18,6 +18,7 @@ implemented capabilities.
 | Run or change the code | [Development](DEVELOPMENT.md) | [Contributing](../CONTRIBUTING.md), [agent contract](../AGENTS.md) |
 | Model a feature | [Domain vocabulary](DOMAIN_MODEL.md#4-ubiquitous-language) | [Invariants](DOMAIN_MODEL.md#18-business-invariants), [boundaries](ARCHITECTURE.md#10-dependency-rules) |
 | Plan the next capability | [Near-term sequence](ROADMAP.md#33-initial-execution-plan) | [Milestone map](ROADMAP.md#3-roadmap-overview), [ADR index](adr/README.md#index) |
+| Review M1 feasibility and risks | [M1 feasibility report](M1_FEASIBILITY_REPORT.md) | [M1 risk register](research/m1-risk-register.md), [ADR index](adr/README.md#index) |
 | Explore the intended UI | [Prototype notes](UI_PROTOTYPE.md) | [Interactive mockup](prototypes/grail-workspace.html); demo data only |
 | Maintain these docs | [Documentation workflow](DOCUMENTATION.md) | [Audit findings](DOCUMENTATION_AUDIT.md) |
 
