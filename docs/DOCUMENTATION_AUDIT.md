@@ -2,8 +2,8 @@
 
 [Documentation map](README.md) · [Maintenance workflow](DOCUMENTATION.md)
 
-**Outcome:** the entry documents now distinguish the working M0 skeleton from the target
-product. The long specifications have navigable Markdown structure. Configuration and ADR
+**Outcome:** the entry documents distinguish the implemented application foundation and
+integration seeds from the target product. The long specifications have navigable Markdown structure. Configuration and ADR
 references have one maintained home; the visual overview points back to those sources.
 
 ## Scope and evidence
@@ -17,7 +17,9 @@ This is not an exhaustive domain-design review of every future requirement. GitH
 completion, remote CI runs, marketplace feasibility, deployment readiness, and probabilistic
 model quality were not checked. The UI prototype remains exploratory.
 
-This refresh is based on the isolated documentation branch from `b7ef06a`.
+The initial audit used the isolated documentation branch from `b7ef06a`. Its validation
+record below describes that snapshot. The PR review after merge commit `0692238`
+also checked the newly present OLX adapter, model gateway, and vendored MCP startup.
 
 ## Resolved findings
 
@@ -121,6 +123,29 @@ configuration requires credentials. The example correctly prohibits committing s
 **Correction:** explicitly keep credentials out of commits, examples, and generated docs;
 retain environment variables/mounted files as supported operational guidance.
 
+### DOC-012 — High · implementation drift after branch synchronization
+
+**Evidence:** the synchronized branch contains the OLX adapter, model gateway, contract tests,
+and ADR-0007/0009. The entry documents and overview still described both integrations as planned.
+
+**Correction:** update the README, documentation map, architecture, near-term roadmap,
+and rendered overview to reflect the implemented components and remaining workflow gaps.
+
+### DOC-013 — Medium · missing model settings
+
+**Evidence:** `Settings` and `.env.example` declare three model settings that DEVELOPMENT omitted.
+
+**Correction:** document their defaults, types, effects, and the optional live smoke script
+in [the configuration reference](DEVELOPMENT.md#configuration).
+
+### DOC-014 — Medium · missing MCP package metadata
+
+**Evidence:** the vendored MCP server read a package manifest from the upstream checkout layout.
+That manifest and its Node dependencies were absent from the Grail skill.
+
+**Correction:** provide a skill-local manifest for the optional MCP dependencies, resolve the
+version relative to the server, and document installation from the Grail checkout.
+
 ## Open findings and decisions
 
 ### DOC-011 — Medium · dependency-arrow convention needs owner clarification
@@ -137,11 +162,12 @@ This question blocks interpreting that arrow as a new import rule, not the docum
 
 ### Product policies remain deliberately open
 
-Roadmap §33 still requires evidence-backed choices for retrieval feasibility, stable identity,
-availability signals, notification thresholds/suppression, frequency, private-chat binding,
-and evidence retention. The visual overview exposes these gaps; it does not invent defaults.
+The OLX spike and ADR-0009 establish initial detail retrieval, identity, and availability
+signals. Roadmap §33 still requires evidence-backed choices for discovery, broader identity
+normalization, availability verification, notification thresholds/suppression, frequency,
+private-chat binding, and evidence retention. The visual overview exposes these gaps; it does not invent defaults.
 
-## Validation record
+## Initial validation record
 
 - Project skill frontmatter validation: passed for all three skills. The vendored visual
   skill's compatibility note was moved into its body to match the local validator schema.
@@ -157,3 +183,15 @@ and evidence retention. The visual overview exposes these gaps; it does not inve
   Browser validation remains incomplete: Chrome did not start through the renderer, and the
   connected browser host was unavailable. Layout, stepper behavior, and search still require
   a browser review; no screenshot or interaction pass is claimed.
+
+## PR review validation after synchronization
+
+- Documentation consistency, Ruff formatting and lint, Pyright, and all 36 pytest tests
+  passed with the locked environment. Added local link targets resolve.
+- The MCP server installed its optional dependencies and completed a real stdio handshake,
+  tool/prompt/resource discovery, preparation, and rendering to a temporary directory.
+  npm audit reported zero vulnerabilities for the MCP dependencies.
+- The overview was re-rendered and checked at 390px and 1280px, including dark mode and
+  the stepped flow. Shortened figure labels and adjusted heading spacing to resolve visual
+  checker findings. The final renderer reported no visual problems.
+- Live OLX and inference requests were outside the review validation scope.

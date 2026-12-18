@@ -25,10 +25,10 @@ A page can hold a state-machine model (`<ve-flow>` with a `<script type="text/pl
 
 ## Run from a checkout
 
-Install dependencies first:
+From the Grail repository root, install the vendored skill's optional Node dependencies:
 
 ```bash
-npm install --no-package-lock
+npm install --prefix .agents/skills/visual-explainer --no-package-lock
 ```
 
 Then point the host at the server entry:
@@ -38,7 +38,7 @@ Then point the host at the server entry:
   "mcpServers": {
     "visual-explainer": {
       "command": "node",
-      "args": ["/absolute/path/to/visual-explainer/plugins/visual-explainer/mcp/server.mjs"]
+      "args": ["/absolute/path/to/grail/.agents/skills/visual-explainer/mcp/server.mjs"]
     }
   }
 }

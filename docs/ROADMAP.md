@@ -1807,9 +1807,10 @@ Guiding decisions (captured as ADRs):
 * Execution starts minimal: one background process (scheduler + worker combined) with a durable
   jobs table and simple retry — no lease-based concurrent claiming, no `SKIP LOCKED`, no multiple
   workers until a second worker is actually justified. The full M5 machinery is deferred.
-* The model-provider gateway defaults to a reliable cloud model when intelligence work begins
-  (after v1); the local Kimi runtime is validated in parallel and adopted behind the same gateway
-  once proven. See ARCHITECTURE §15.
+* The model-provider gateway supports local and remote OpenAI-compatible endpoints.
+  [Spike 0002](spikes/0002-model-gateway-qwen.md) validates the initial implementation with
+  Ollama/Qwen. The planned cloud-first intelligence rollout follows v1. Provider and model
+  choices for those workflows remain subject to evaluation. See ARCHITECTURE §15.
 
 First release target — v1 "Deterministic Monitor" (no AI):
 
@@ -1823,11 +1824,15 @@ intentionally deferred until this deterministic tool is working and used.
 
 Revised near-term sequence:
 
-## 1. Thin M0 — `uv`, Ruff, Pyright, pytest, and foundational ADRs. **Status update (2026-12-18):** FastAPI health app, settings, CI workflow, and development docs already exist. Keep that foundation and proceed to retrieval feasibility.
+## 1. Thin M0 — `uv`, Ruff, Pyright, pytest, and foundational ADRs. **Status update (2026-12-18):** FastAPI health app, settings, CI workflow, and development docs already exist. Keep that foundation.
 ## 2. OLX retrieval spike — the first real code after M0 and the gate on the Critical access risk:
    can real OLX listings be retrieved by permitted, maintainable means with stable identifiers,
    prices, and an availability signal? The spike is written to production quality and becomes the
    seed of the real adapter. If it fails, revisit product shape before building the pipeline.
+   **Status update (2026-12-18):** [spike 0001](spikes/0001-olx-retrieval-feasibility.md)
+   demonstrated detail retrieval. The tested adapter seed exists. [ADR-0009](adr/0009-initial-marketplace-integration.md)
+   records the access decision and accepted ToS risk. Discovery, ongoing maintainability, and
+   full availability verification remain build work.
 ## 3. v1 build — search intents and persistence (M2); normalization, stable listing identity,
    deduplication, observation history, and availability (deterministic core of M3); the real OLX
    adapter (M4); minimal single-loop execution and scheduling (reduced M5); Telegram push and a
@@ -1836,8 +1841,8 @@ Revised near-term sequence:
    assessment, and evidence-supported recommendations, cloud-model-first behind the gateway.
 
 Deferred detail decisions (resolved during the build, with code in hand rather than
-speculatively): OLX spike success criteria; OLX listing identity strategy (external id vs URL
-normalization); OLX availability-verification method; the "meaningful change" rule that re-notifies
+speculatively): category-based discovery, broader OLX identity normalization and availability
+verification (including active-to-sold transitions); the "meaningful change" rule that re-notifies
 (new listing, price drop threshold, availability change); notification de-duplication and
 suppression; default schedule frequency; Telegram private-chat binding; and retention of raw
 source content and evidence.

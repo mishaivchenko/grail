@@ -14,8 +14,7 @@ import { lookAt, lookLines } from "../kit/look.mjs";
 const serverPath = fileURLToPath(import.meta.url);
 const mcpDir = dirname(serverPath);
 const skillDir = dirname(mcpDir);
-const rootDir = join(skillDir, "..", "..");
-const packageJson = JSON.parse(readFileSync(join(rootDir, "package.json"), "utf8"));
+const packageJson = JSON.parse(readFileSync(join(skillDir, "package.json"), "utf8"));
 
 const viewerSchema = z.enum(["browser", "glimpse", "auto"]);
 const openStatusSchema = z.enum(["disabled", "unsupported", "dispatched", "failed"]);

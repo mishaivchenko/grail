@@ -11,8 +11,8 @@ this adapter retrieves; language models never do.
   `*/search/` and `q=` keyword-search URLs, which `robots.txt` disallows.
 - **Risk accepted explicitly.** OLX's Terms of Service restrict automated aggregation.
   This adapter runs on the robots-permitted public-access path with that risk accepted
-  (decision recorded in spike 0001). Keep volume bounded; `min_interval_seconds` throttles
-  requests single-flight.
+  ([ADR-0009](../../../../docs/adr/0009-initial-marketplace-integration.md)). Keep volume bounded.
+  `min_interval_seconds` throttles requests single-flight.
 - **Untrusted input.** HTML is parsed as data (schema.org JSON-LD → typed observation),
   never executed.
 
@@ -37,7 +37,5 @@ active→sold transition is not yet confirmed (see spike 0001 gaps).
 Fixture-based contract tests in `tests/adapters/olx/` (no network). Run:
 
 ```sh
-PYTHONPATH=src uv run --with pytest --with httpx python -m pytest tests/adapters/olx -q
+uv run pytest tests/adapters/olx -q
 ```
-
-Once M0 (#3) declares `httpx`/`pytest` as project deps, drop the `--with` flags.

@@ -5,9 +5,10 @@
 [Interactive overview](diagrams/grail-overview.html) · [Run locally](DEVELOPMENT.md) ·
 [Documentation audit](DOCUMENTATION_AUDIT.md)
 
-The local code is an M0 FastAPI skeleton. Marketplace monitoring and intelligence are planned.
-The [repository README](../README.md) summarizes implemented capabilities; this page routes
-readers to their canonical sources.
+The code includes a FastAPI health endpoint, an [OLX adapter](../src/grail/adapters/olx/README.md),
+and a [model gateway](spikes/0002-model-gateway-qwen.md). Integrated marketplace monitoring
+and intelligence workflows are planned. The [repository README](../README.md) summarizes
+implemented capabilities.
 
 ## Choose a reading path
 
@@ -57,4 +58,4 @@ download/open the file locally. It is a derived overview, not a replacement spec
 Agents can start with this Markdown index, follow section links, and read relevant invariants
 without executing JavaScript. All essential claims and unresolved decisions remain in Markdown.
 The application also exposes `/openapi.json` while running; no production API beyond the
-current health skeleton should be inferred from architecture diagrams.
+current health endpoint should be inferred from architecture diagrams.

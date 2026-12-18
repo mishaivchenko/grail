@@ -1064,6 +1064,12 @@ The workflow coordinator remains responsible for global execution state and budg
 
 Application intelligence components should use a provider-independent model integration boundary.
 
+The current [gateway](../src/grail/models/gateway.py) exposes text generation, parsed JSON
+output, and tool-call proposals. The OpenAI-compatible adapter was validated against Ollama/Qwen
+in [spike 0002](spikes/0002-model-gateway-qwen.md). [ADR-0007](adr/0007-model-integration-boundary.md)
+requires caller-side schema validation and deterministic tool execution. Routing, budgets,
+fallback, and application intelligence workflows remain planned.
+
 The gateway should support capabilities required by actual agents.
 
 Potential capabilities include:
@@ -1089,7 +1095,8 @@ Initial candidates include:
 * Anthropic model endpoints.
 * Other compatible model providers.
 
-The exact integration mechanism for the local Kimi model requires validation.
+The first implemented backend targets OpenAI-compatible endpoints, with local Ollama/Qwen
+defaults. Other models, including Kimi, require separate capability validation.
 
 The system must not assume that every local model supports reliable structured output, tool calling, or multimodal input.
 
@@ -1152,6 +1159,11 @@ Fallback must not silently send local-only data to a remote provider.
 ### 16.1. Source Adapter Boundary
 
 Each supported marketplace or retailer should have an independent adapter.
+
+The initial [OLX adapter seed](../src/grail/adapters/olx/README.md) fetches listing details
+and parses JSON-LD into typed observations. Category-page retrieval is available as raw HTML.
+Listing discovery and the integrated search pipeline remain planned. The access envelope
+and accepted ToS risk are recorded in [ADR-0009](adr/0009-initial-marketplace-integration.md).
 
 The adapter translates source-specific behavior into normalized application contracts.
 
@@ -2018,7 +2030,7 @@ Infrastructure evolution should follow actual operational requirements.
 
 The [ADR index](adr/README.md#index) owns decision identifiers and status. The [ADR process](adr/README.md) defines the lifecycle and template. Accepted decisions bind implementation. Proposed and reserved records await review.
 
-Future decision topics: module boundaries, durable execution, agent framework, model integration, evidence/history persistence, agent authority, deployment, and external-content trust boundaries. Assign identifiers when creating records and accept decisions after explicit review.
+Future decision topics: module boundaries, durable execution, agent framework, evidence/history persistence, agent authority, deployment, and external-content trust boundaries. Assign identifiers when creating records and accept decisions after explicit review.
 
 ## 29. Architectural Risks
 

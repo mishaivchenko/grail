@@ -1,0 +1,11 @@
+{
+  "name": "visual-explainer",
+  "version": "0.16.0",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.0.0",
+    "zod": "^4.4.3"
+  },
+  "description": "Optional dependencies for the vendored visual-explainer MCP server"
+}

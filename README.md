@@ -5,9 +5,9 @@
 A personal, self-hosted product discovery and deal intelligence platform for a single owner.
 Grail aims to monitor marketplaces and surface a few useful, evidence-supported opportunities.
 
-> **Current state: M0 application foundation.** The repository contains FastAPI, validated
-> settings, `GET /health`, two smoke tests, and a CI workflow. Search, persistence, scheduling,
-> marketplace integration, notifications, and AI remain planned. GitHub issues track acceptance.
+> **Current state:** FastAPI foundation, a tested OLX listing-retrieval adapter, and an
+> OpenAI-compatible model gateway. The API exposes `GET /health`. Persistent search, scheduling,
+> notifications, and model-assisted product workflows remain planned. GitHub issues track acceptance.
 
 [Documentation map](docs/README.md) · [Interactive overview](docs/diagrams/grail-overview.html) ·
 [Local development](docs/DEVELOPMENT.md) · [Near-term plan](docs/ROADMAP.md#33-initial-execution-plan)
@@ -47,8 +47,9 @@ when the tools are installed. For tests alone, run `uv run pytest`.
 The [near-term sequence](docs/ROADMAP.md#33-initial-execution-plan) delivers a deterministic
 monitor before introducing intelligence.
 
-1. Prove a permitted, maintainable OLX retrieval method with stable identities, prices, and
-   availability observations. If feasibility fails, revisit the product shape.
+1. Build on the [OLX retrieval spike](docs/spikes/0001-olx-retrieval-feasibility.md) and
+   [adapter seed](src/grail/adapters/olx/README.md). [ADR-0009](docs/adr/0009-initial-marketplace-integration.md)
+   records the access decision and accepted ToS risk.
 2. Build persistent search intentions, normalization, deduplication, observation history, and availability.
 3. Schedule a single durable background loop and send new or meaningfully changed listings to Telegram.
 4. Introduce bounded product identification, valuation, and deal assessment after the monitor works.
@@ -67,9 +68,10 @@ budgets and permissions. Observations, assessments, and unknowns remain distinct
 
 | State | Components |
 | --- | --- |
-| Configured | Python 3.13 development pin, uv, FastAPI, Pydantic settings, Uvicorn, pytest, HTTPX for tests, Ruff, Pyright, GitHub Actions workflow |
+| Configured | Python 3.13 development pin, uv, FastAPI, Pydantic settings, Uvicorn, pytest, HTTPX, Ruff, Pyright, GitHub Actions workflow |
 | Accepted design | PostgreSQL, SQLAlchemy 2.x, Alembic ([ADR-0003](docs/adr/0003-primary-persistence.md)) |
-| Planned | Marketplace HTTP/browser adapters, model gateway, PydanticAI, structlog, OpenTelemetry, Testcontainers, Docker Compose |
+| Implemented components | OLX listing retrieval and JSON-LD parsing, model gateway for text, JSON output and tool-call proposals ([spike 0002](docs/spikes/0002-model-gateway-qwen.md)) |
+| Planned | Marketplace search pipeline, application intelligence, PydanticAI, structlog, OpenTelemetry, Testcontainers, Docker Compose |
 
 Read the [architecture](docs/ARCHITECTURE.md), [invariants](docs/DOMAIN_MODEL.md#18-business-invariants),
 and [ADR index](docs/adr/README.md#index) for full contracts. Installed dependencies are defined
@@ -95,5 +97,5 @@ reviewable, and traceable to issues. Significant architecture decisions require 
 
 ## Current milestone
 
-M0 establishes the engineering foundation. The local source contains its minimal application
-and toolchain. M1–M13 describe future capability delivery.
+The engineering foundation and initial M1 feasibility components are present. The
+[roadmap](docs/ROADMAP.md) describes capability delivery and GitHub tracks milestone acceptance.
