@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-register="blueprint">
+<head>
+<title>Grail — from foundation to useful monitoring</title>
+<link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+:root{--accent:#a65c23;--accent-dim:#a65c2314}
+main{max-width:1120px;margin:auto;padding:var(--s-5)}
+header h1{max-width:19ch}header .lead{max-width:58ch}
+.heading-row{display:grid;justify-items:start;gap:var(--s-3)}
+.heading-row h2{margin:0}
+.status-note{display:flex;gap:var(--s-3);align-items:baseline;flex-wrap:wrap;margin:var(--s-3) 0}
+.routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--border-bright);margin-top:var(--s-5)}
+.route{padding:var(--s-4);border-bottom:1px solid var(--border);border-right:1px solid var(--border)}
+.route h3{font-size:var(--t-h3)}.route p{font-size:var(--t-small);color:var(--text-dim)}
+.route:first-child{padding-left:0}.route:last-child{border-right:0}
+.doc-list{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s-6);margin:var(--s-4) 0}
+.doc{padding:var(--s-4) 0;border-bottom:1px solid var(--border)}
+.doc a{font-size:var(--t-h3)}.doc p{font-size:var(--t-small);color:var(--text-dim);margin-top:var(--s-2)}
+.search{display:grid;gap:var(--s-2);max-width:36rem;margin-top:var(--s-4)}
+.search input{font:inherit;padding:var(--s-3);border:1px solid var(--border-bright);background:var(--surface);color:var(--text);border-radius:var(--r-1)}
+[hidden]{display:none!important}
+a,code{overflow-wrap:anywhere}
+.source-links{display:flex;flex-wrap:wrap;gap:var(--s-3);font-size:var(--t-small)}
+summary{cursor:pointer;font-weight:600}details{border-bottom:1px solid var(--border);padding:var(--s-4) 0}
+.notice{padding:var(--s-4);background:var(--surface);border:1px dashed var(--border-bright)}
+footer{padding:var(--s-6) 0;color:var(--text-dim);font-size:var(--t-small)}
+@media(max-width:720px){main{padding:var(--s-4)}.routes{grid-template-columns:1fr 1fr}.route:first-child{padding-left:var(--s-4)}.doc-list{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){:root{--accent:#e4ac76;--accent-dim:#e4ac7614}}
+@media print{.search{display:none}.routes,.doc-list{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav class="ve-toc" aria-label="Sections"><div><a href="#today">Today</a><a href="#delivery">Delivery</a><a href="#monitor">Monitor flow</a><a href="#meaning">Domain</a><a href="#documents">Find a document</a></div><span class="pos"></span></nav>
+<main>
+<header>
+<p class="eyebrow">Grail / engineering field guide</p>
+<h1>A working foundation.<br>A monitor comes next.</h1>
+<p class="lead">The code serves a health endpoint and includes OLX retrieval and a model gateway. A useful deterministic monitor comes next.</p>
+<p class="meta">Repository snapshot · 18 December 2026 · derived from linked Markdown and source</p>
+</header>
+<section id="today">
+<div class="heading-row"><h2>The foundation and integration seeds are present.</h2><span class="chip ok">Implemented components</span></div>
+<figure>
+<ve-flow label="A client requests the health endpoint. FastAPI returns status ok; no external service is checked.">
+<ve-node id="client" at="1 1" sub="HTTP client">Client</ve-node>
+<ve-node id="api" at="2 1" sub="GET /health" key>FastAPI</ve-node>
+<ve-node id="response" at="3 1" sub="HTTP 200">status: ok</ve-node>
+<ve-edge from="client" to="api" label="requests"/>
+<ve-edge from="api" to="response" label="returns" hot/>
+</ve-flow>
+<figcaption><span class="fig-n"></span>The current endpoint proves process liveness, not database or marketplace readiness.</figcaption>
+</figure>
+<p class="source-links"><a href="../../src/grail/interfaces/http/health.py">Health handler</a><a href="../../tests/test_health.py">Smoke tests</a><a href="../DEVELOPMENT.md">Run it locally</a></p>
+<details><summary>What is configured, and what is still absent?</summary>
+<p>Python, FastAPI, settings, Ruff, Pyright, pytest, and a CI workflow exist. The <a href="../../src/grail/adapters/olx/README.md">OLX adapter</a> retrieves listing details. The <a href="../spikes/0002-model-gateway-qwen.md">model gateway</a> supports text, JSON output, and tool-call proposals. Persistence, integrated search, scheduling, notifications, and intelligence workflows remain planned.</p>
+<p>The database URL is an optional string placeholder. Environment and log level are validated settings; their runtime policies are not wired. <a href="../DEVELOPMENT.md#configuration">Read the configuration contract.</a></p>
+</details>
+</section>
+<section id="delivery">
+<div class="sec-head"><p class="ve-label caps">Delivery order</p><h2>Prove retrieval before building intelligence.</h2></div>
+<figure>
+<div class="routes">
+<div class="route"><span class="chip ok">Present</span><h3>Foundation</h3><p>Keep the existing API, settings, tests, and tooling.</p></div>
+<div class="route"><span class="chip ok">Seed present</span><h3>OLX retrieval</h3><p>Detail retrieval demonstrated. Typed observations and tests exist. ADR-0009 records the accepted access risk.</p></div>
+<div class="route"><span class="chip warn">Planned</span><h3>Useful monitor</h3><p>Persist intentions and history. Schedule one durable loop. Deliver new or changed listings to Telegram.</p></div>
+<div class="route"><span class="chip warn">Later</span><h3>Bounded intelligence</h3><p>The gateway seed exists. Add product identification and deal assessment after the monitor works.</p></div>
+</div>
+<figcaption><span class="fig-n"></span>The near-term sequence delivers a deterministic monitor before the broader intelligent MVP.</figcaption>
+</figure>
+<p>“v1” in this plan names the first useful monitor; it is not a published version or proof that the full MVP exists.</p>
+<p class="source-links"><a href="../ROADMAP.md#33-initial-execution-plan">Controlling near-term plan</a><a href="../ROADMAP.md#4-milestone-dependencies">Long-term milestone graph</a><a href="../adr/0005-marketplace-data-acquisition.md">Retrieval boundary</a><a href="../adr/0009-initial-marketplace-integration.md">OLX access decision</a></p>
+</section>
+<section id="monitor">
+<div class="heading-row"><h2>Facts move through deterministic steps.</h2><span class="chip warn">Planned flow · not a recorded run</span></div>
+<figure class="ve-steps">
+<ve-flow label="A planned monitor stores an intention, schedules a job, retrieves source observations, normalizes and compares them, verifies availability, and delivers eligible changes.">
+<ve-node id="intent" at="1 1" sub="constraints" data-s="1">Search intent</ve-node>
+<ve-node id="job" at="2 1" sub="durable loop" data-s="2">Scheduled job</ve-node>
+<ve-node id="adapter" at="3 1" sub="public pages" data-s="3">Source adapter</ve-node>
+<ve-node id="history" at="3 2" sub="IDs + history" data-s="4" shape="db">Observations</ve-node>
+<ve-node id="availability" at="2 2" sub="freshness" data-s="5">Verify status</ve-node>
+<ve-node id="delivery" at="1 2" sub="listing alerts" data-s="6" key>Telegram</ve-node>
+<ve-edge from="intent" to="job" label="schedules" data-s="2"/>
+<ve-edge from="job" to="adapter" label="fetches" data-s="3"/>
+<ve-edge from="adapter" to="history" label="normalizes" data-s="4"/>
+<ve-edge from="history" to="availability" label="checks" data-s="5"/>
+<ve-edge from="availability" to="delivery" label="notifies" data-s="6" hot/>
+</ve-flow>
+<div class="ve-player">
+<ol class="ve-cap">
+<li data-n="1/6">The owner records a persistent intention; mandatory constraints stay explicit.</li>
+<li data-n="2/6">A single background loop schedules durable jobs; concurrent worker leases are deferred.</li>
+<li data-n="3/6">A deterministic adapter fetches listing facts through a permitted access method.</li>
+<li data-n="4/6">Normalization and stable identity preserve observations and support deduplication.</li>
+<li data-n="5/6">Verification records availability and time. Inaccessibility stays unknown, not “available.”</li>
+<li data-n="6/6">Eligible new or meaningfully changed listings reach Telegram. The exact change/suppression policy is still open.</li>
+</ol>
+<button type="button" data-go="-1" aria-label="Previous step">Back</button>
+<button type="button" data-play>Play</button>
+<input type="range" min="1" max="6" value="6" aria-label="Monitor workflow step">
+<button type="button" data-go="1" aria-label="Next step">Next</button>
+</div>
+<figcaption><span class="fig-n"></span>The OLX retrieval seed exists. The complete scheduled monitor remains planned. Deterministic adapters acquire marketplace facts.</figcaption>
+</figure>
+<p class="source-links"><a href="../ROADMAP.md#33-initial-execution-plan">Sequence and open policies</a><a href="../DOMAIN_MODEL.md#18-business-invariants">Invariants</a><a href="../adr/0003-primary-persistence.md">Persistence and execution scope</a></p>
+<details><summary>Decisions still needed before implementation</summary><p>OLX listing discovery and full availability verification, schedule frequency, meaningful-change thresholds, notification suppression, Telegram private-chat binding, and raw-evidence retention remain unresolved. This diagram does not settle them.</p></details>
+</section>
+<section id="meaning">
+<div class="sec-head"><p class="ve-label caps">Domain distinctions</p><h2>An observation is not an assessment.</h2></div>
+<figure>
+<ve-flow label="Listings yield timestamped observations. Evidence supports assessments; buyer context and policy govern recommendations. Products remain independent of listings.">
+<ve-node id="listing" at="1 1" sub="offer">Listing</ve-node>
+<ve-node id="observation" at="2 1" sub="source + time" key>Observation</ve-node>
+<ve-node id="assessment" at="3 1" sub="evidence">Assessment</ve-node>
+<ve-node id="product" at="1 2" sub="identity">Product</ve-node>
+<ve-node id="context" at="2 2" sub="policy">Buyer context</ve-node>
+<ve-node id="recommendation" at="3 2" sub="decision">Recommend</ve-node>
+<ve-edge from="listing" to="observation" label="yields"/>
+<ve-edge from="observation" to="assessment" label="supports"/>
+<ve-edge from="listing" to="product" label="may identify"/>
+<ve-edge from="assessment" to="recommendation" label="informs"/>
+<ve-edge from="context" to="recommendation" label="constrains" hot/>
+</ve-flow>
+<figcaption><span class="fig-n"></span>The target domain separates source observations, inferred assessments, and decisions to recommend.</figcaption>
+</figure>
+<p>Product identity survives a listing disappearing. Unknown availability, costs, or constraint satisfaction remain unknown; attractive prices do not override mandatory requirements.</p>
+<p class="source-links"><a href="../DOMAIN_MODEL.md#4-ubiquitous-language">Vocabulary</a><a href="../DOMAIN_MODEL.md#18-business-invariants">Domain invariants</a><a href="../DOMAIN_MODEL.md#20-temporal-semantics">Temporal semantics</a></p>
+</section>
+<section id="documents">
+<div class="sec-head"><p class="ve-label caps">Canonical sources</p><h2>Find the contract behind the picture.</h2></div>
+<label class="search" id="doc-search" hidden>Find a document<input type="search" id="doc-query" placeholder="Try: settings, invariants, roadmap, audit" autocomplete="off"></label>
+<p id="search-status" role="status" aria-live="polite" hidden></p>
+<div class="doc-list" id="doc-list">
+<article class="doc"><a href="../PRODUCT_VISION.md">Product vision</a><p>Audience, value, capabilities, non-goals, success criteria.</p></article>
+<article class="doc"><a href="../DOMAIN_MODEL.md">Domain model</a><p>Vocabulary, lifecycles, invariants, evidence, time, money.</p></article>
+<article class="doc"><a href="../ARCHITECTURE.md">Architecture</a><p>Module boundaries, dependency rules, target runtime, testing.</p></article>
+<article class="doc"><a href="../ROADMAP.md">Roadmap</a><p>Milestones and near-term delivery. Planning, not issue completion.</p></article>
+<article class="doc"><a href="../DEVELOPMENT.md">Local development</a><p>Setup, configuration settings, health endpoint, tests, troubleshooting.</p></article>
+<article class="doc"><a href="../adr/README.md">Decision records</a><p>Canonical ADR status, accepted versus proposed, lifecycle.</p></article>
+<article class="doc"><a href="../DOCUMENTATION.md">Documentation workflow</a><p>Audit, compress, visualize. Project skills and rebuild instructions.</p></article>
+<article class="doc"><a href="../DOCUMENTATION_AUDIT.md">Audit findings</a><p>Evidence, resolved documentation defects, open questions, validation scope.</p></article>
+<article class="doc"><a href="../UI_PROTOTYPE.md">UI exploration</a><p>Disposable interaction prototype with fabricated data; not a specification.</p></article>
+<article class="doc"><a href="../../AGENTS.md">Agent contract</a><p>Engineering rules, authority, validation, review, completion requirements.</p></article>
+</div>
+<div class="notice"><strong>Markdown owns the facts.</strong><p>This page is an editorial overview. Accepted design does not mean implemented code; a proposed ADR grants no new authority. Follow linked documents for the complete contract.</p></div>
+</section>
+<footer><a href="../README.md">Documentation map</a> · <a href="../../README.md">Repository home</a> · source: <a href="grail-overview.src.html">grail-overview.src.html</a></footer>
+</main>
+<script>
+const query = document.getElementById('doc-query');
+const entries = Array.from(document.querySelectorAll('#doc-list .doc'));
+const status = document.getElementById('search-status');
+document.getElementById('doc-search').hidden = false;
+query.addEventListener('input', () => {
+  const term = query.value.trim().toLocaleLowerCase();
+  let found = false;
+  for (const entry of entries) {
+    entry.hidden = !entry.textContent.toLocaleLowerCase().includes(term);
+    if (!entry.hidden) found = true;
+  }
+  status.hidden = found;
+  status.textContent = found ? '' : 'No matching document. Try a broader term or clear the search.';
+});
+</script>
+</body>
+</html>

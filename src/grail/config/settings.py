@@ -27,11 +27,12 @@ class Settings(BaseSettings):
 
     Attributes:
         app_name:       Human-readable application name shown in API docs.
-        environment:    Deployment environment.  Controls behaviour such as
-                        debug output and strict validation.
-        log_level:      Minimum log level emitted by the application
-                        (DEBUG / INFO / WARNING / ERROR / CRITICAL).
-        database_url:   SQLAlchemy-compatible database connection URL.
+        environment:    Validated deployment-environment label. No
+                        environment-specific behaviour is wired yet.
+        log_level:      Validated logging preference (DEBUG / INFO / WARNING /
+                        ERROR / CRITICAL); not yet applied to logging setup.
+        database_url:   Placeholder for a SQLAlchemy-compatible connection URL;
+                        stored as a string without URL-format validation.
                         Required once persistence is introduced; ``None``
                         is accepted during early development before the
                         database layer exists.
