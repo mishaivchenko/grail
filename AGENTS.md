@@ -153,6 +153,12 @@ Update the relevant documentation when behavior or accepted architecture changes
 significant architectural decisions as [ADRs](docs/adr/README.md). Do not open an ADR for every
 minor implementation detail.
 
+Start at [docs/README.md](docs/README.md) for document ownership and reading paths. Use
+`.agents/skills/` (`doc-auditor`, `doc-compressor`, `visual-explainer`) for documentation
+refreshes as described in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md). Markdown carries
+the authoritative contract. HTML explanations link to their sources. Distinguish implemented
+behavior, accepted design, planned capabilities, and proposed decisions.
+
 ## Definition of Done
 
 - [ ] Acceptance criteria met; scope not exceeded.

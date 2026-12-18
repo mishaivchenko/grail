@@ -1,12 +1,19 @@
-Grail — Domain Model
+# Grail — Domain Model
 
-Metadata	Value
-Version	0.1.0
-Status	Draft
-Last updated	2026-12-17
-Related documents	PRODUCT_VISION.md
+[Documentation map](README.md) · [Visual overview](diagrams/grail-overview.html)
 
-1. Purpose
+> Conceptual contracts. The current application has no implemented domain modules.
+
+**Jump to:** [Ubiquitous Language](#4-ubiquitous-language) · [Domain Boundaries](#5-domain-boundaries) · [Search Management](#7-search-management) · [Marketplace Intelligence](#8-marketplace-intelligence) · [Business Invariants](#18-business-invariants) · [Open Domain Questions](#24-open-domain-questions)
+
+| Metadata | Value |
+| --- | --- |
+| Version | 0.1.0 |
+| Status | Draft |
+| Last updated | 2026-12-18 |
+| Related documents | PRODUCT_VISION.md |
+
+## 1. Purpose
 
 This document defines the conceptual domain model of Grail.
 
@@ -24,9 +31,9 @@ The domain model is intentionally independent of:
 
 The conceptual model does not prescribe a one-to-one mapping between domain concepts, database tables, application modules, or software classes.
 
-2. Fundamental Domain Principles
+## 2. Fundamental Domain Principles
 
-2.1. Intent Is Not a Query
+### 2.1. Intent Is Not a Query
 
 A user expresses a desired outcome.
 
@@ -34,7 +41,7 @@ The system determines how to search for that outcome.
 
 A single search intention may generate multiple search strategies and marketplace-specific queries.
 
-2.2. A Listing Is Not a Product
+### 2.2. A Listing Is Not a Product
 
 A product represents a manufactured or otherwise identifiable item.
 
@@ -44,33 +51,33 @@ Multiple listings may refer to the same product.
 
 Product knowledge must remain available after individual listings disappear.
 
-2.3. An Observation Is Not a Permanent Fact
+### 2.3. An Observation Is Not a Permanent Fact
 
 Prices, availability, product condition, and seller-provided information may change over time.
 
 Observations must retain their temporal context and provenance.
 
-2.4. An Assessment Is Not a Fact
+### 2.4. An Assessment Is Not a Fact
 
 AI-generated conclusions, market valuations, product identifications, and quality evaluations represent assessments.
 
 Assessments must remain distinguishable from directly observed information.
 
-2.5. A Discount Is Not Necessarily a Deal
+### 2.5. A Discount Is Not Necessarily a Deal
 
 A purchasing opportunity must be evaluated against relevant market conditions, product quality, condition, ownership costs, and user requirements.
 
-2.6. A Deal Is Not Necessarily a Recommendation
+### 2.6. A Deal Is Not Necessarily a Recommendation
 
 A commercially attractive offer may still be irrelevant to a particular user.
 
 Recommendations require contextual evaluation.
 
-2.7. Unknown Is a Valid State
+### 2.7. Unknown Is a Valid State
 
 Missing, ambiguous, contradictory, or inaccessible information must not be converted into unsupported certainty.
 
-3. Domain Overview
+## 3. Domain Overview
 
 ```mermaid
 flowchart TD
@@ -110,56 +117,58 @@ flowchart TD
 
 This diagram represents conceptual relationships rather than implementation dependencies.
 
-4. Ubiquitous Language
+## 4. Ubiquitous Language
 
-Term	Definition
-Buyer	The person whose purchasing interests the system serves
-Buyer Profile	Persistent representation of purchasing preferences
-Preference	A desirable characteristic that may influence decisions
-Constraint	A requirement restricting acceptable outcomes
-Search Intent	A persistent description of a desired purchasing outcome
-Search Strategy	A versioned plan for discovering relevant offers
-Search Query	A concrete request against a particular source
-Source	An external marketplace, retailer, or information provider
-Product	A reusable identity representing a product model
-Product Variant	A distinguishable configuration of a product
-Listing	A specific commercial offer published by a source
-Observation	Information collected at a particular point in time
-Evidence	Traceable information supporting a claim or assessment
-Claim	A statement about a product, listing, or market
-Identification	An assessment linking a listing to a product
-Market Valuation	An estimated market value supported by observations
-Deal	A purchasing opportunity within a defined context
-Deal Assessment	An evaluation of the attractiveness of an opportunity
-Recommendation	A decision to present an opportunity to a buyer
-Watch	A persistent monitoring instruction
-Discovery	Exploration beyond explicitly requested products
-Feedback	A recorded user response or preference correction
-Workflow	A defined process coordinating multiple operations
-Workflow Run	An individual execution of a workflow
-Agent Run	An individual execution of an AI agent
+| Term | Definition |
+| --- | --- |
+| Buyer | The person whose purchasing interests the system serves |
+| Buyer Profile | Persistent representation of purchasing preferences |
+| Preference | A desirable characteristic that may influence decisions |
+| Constraint | A requirement restricting acceptable outcomes |
+| Search Intent | A persistent description of a desired purchasing outcome |
+| Search Strategy | A versioned plan for discovering relevant offers |
+| Search Query | A concrete request against a particular source |
+| Source | An external marketplace, retailer, or information provider |
+| Product | A reusable identity representing a product model |
+| Product Variant | A distinguishable configuration of a product |
+| Listing | A specific commercial offer published by a source |
+| Observation | Information collected at a particular point in time |
+| Evidence | Traceable information supporting a claim or assessment |
+| Claim | A statement about a product, listing, or market |
+| Identification | An assessment linking a listing to a product |
+| Market Valuation | An estimated market value supported by observations |
+| Deal | A purchasing opportunity within a defined context |
+| Deal Assessment | An evaluation of the attractiveness of an opportunity |
+| Recommendation | A decision to present an opportunity to a buyer |
+| Watch | A persistent monitoring instruction |
+| Discovery | Exploration beyond explicitly requested products |
+| Feedback | A recorded user response or preference correction |
+| Workflow | A defined process coordinating multiple operations |
+| Workflow Run | An individual execution of a workflow |
+| Agent Run | An individual execution of an AI agent |
 
-5. Domain Boundaries
+## 5. Domain Boundaries
 
 Grail is organized into the following conceptual domains.
 
-Domain	Responsibility	Classification
-Buyer Context	Preferences, constraints, ownership information	Supporting
-Search Management	Purchasing intentions and search strategies	Core
-Marketplace Intelligence	Listings and market observations	Supporting
-Product Intelligence	Product identity and reusable knowledge	Core
-Deal Intelligence	Valuation and opportunity assessment	Core
-Discovery	Exploration of unfamiliar products and opportunities	Core
-Recommendations	Selection and presentation of relevant opportunities	Core
-Monitoring	Watches, schedules, and change detection	Supporting
-Feedback	User interactions and preference refinement	Supporting
-Execution Management	Workflow execution and operational state	Generic
+| Domain | Responsibility | Classification |
+| --- | --- | --- |
+| Buyer Context | Preferences, constraints, ownership information | Supporting |
+| Search Management | Purchasing intentions and search strategies | Core |
+| Marketplace Intelligence | Listings and market observations | Supporting |
+| Product Intelligence | Product identity and reusable knowledge | Core |
+| Deal Intelligence | Valuation and opportunity assessment | Core |
+| Discovery | Exploration of unfamiliar products and opportunities | Core |
+| Recommendations | Selection and presentation of relevant opportunities | Core |
+| Monitoring | Watches, schedules, and change detection | Supporting |
+| Feedback | User interactions and preference refinement | Supporting |
+| Execution Management | Workflow execution and operational state | Generic |
 
 These boundaries are logical. They do not require separate services or deployment units.
 
-6. Buyer Context
+## 6. Buyer Context
 
-6.1. BuyerProfile
+### 6.1. BuyerProfile
 
 Represents the buyer’s persistent purchasing context.
 
@@ -175,17 +184,18 @@ Responsibilities:
 
 Conceptual attributes:
 
-Attribute	Description
-BuyerId	Stable buyer identity
-Preferences	Explicit and inferred preferences
-DefaultConstraints	Default purchasing requirements
-Interests	Categories and topics of interest
-Exclusions	Explicitly unwanted characteristics
-MarketPreferences	Geographic and source preferences
-DiscoverySettings	Autonomous discovery boundaries
-Revision	Version of the profile
+| Attribute | Description |
+| --- | --- |
+| BuyerId | Stable buyer identity |
+| Preferences | Explicit and inferred preferences |
+| DefaultConstraints | Default purchasing requirements |
+| Interests | Categories and topics of interest |
+| Exclusions | Explicitly unwanted characteristics |
+| MarketPreferences | Geographic and source preferences |
+| DiscoverySettings | Autonomous discovery boundaries |
+| Revision | Version of the profile |
 
-6.2. Preference
+### 6.2. Preference
 
 Represents a characteristic that influences purchasing decisions.
 
@@ -213,7 +223,7 @@ Preference origins:
 * Unconfirmed inference.
 * System default.
 
-6.3. Constraint
+### 6.3. Constraint
 
 Represents a requirement restricting acceptable results.
 
@@ -231,7 +241,7 @@ Mandatory constraints cannot be silently relaxed by an agent.
 
 Flexible constraints may be relaxed only when the resulting deviation is explicitly represented.
 
-6.4. Preference Resolution
+### 6.4. Preference Resolution
 
 Conflicting preferences and constraints should be resolved using the following precedence:
 
@@ -247,7 +257,7 @@ Higher-priority preferences do not override mandatory constraints.
 
 Conflicts between mandatory constraints must be surfaced rather than resolved through unsupported assumptions.
 
-6.5. OwnedItem
+### 6.5. OwnedItem
 
 Represents a product or item already owned by the buyer.
 
@@ -274,9 +284,9 @@ Ownership states:
 
 Owned items may exist without an identified canonical product.
 
-7. Search Management
+## 7. Search Management
 
-7.1. SearchIntent
+### 7.1. SearchIntent
 
 Represents a persistent purchasing objective.
 
@@ -290,19 +300,20 @@ Discover durable waterproof winter footwear from premium manufacturers.
 
 Conceptual attributes:
 
-Attribute	Description
-SearchIntentId	Stable identity
-BuyerId	Owner of the intention
-OriginalDescription	Original user request
-Objective	Structured purchasing objective
-IntentType	Nature of the search
-Constraints	Mandatory and flexible requirements
-Preferences	Search-specific preferences
-Priority	Relative importance
-Status	Lifecycle state
-Revision	Version of the intention
-CreatedAt	Creation time
-UpdatedAt	Last modification time
+| Attribute | Description |
+| --- | --- |
+| SearchIntentId | Stable identity |
+| BuyerId | Owner of the intention |
+| OriginalDescription | Original user request |
+| Objective | Structured purchasing objective |
+| IntentType | Nature of the search |
+| Constraints | Mandatory and flexible requirements |
+| Preferences | Search-specific preferences |
+| Priority | Relative importance |
+| Status | Lifecycle state |
+| Revision | Version of the intention |
+| CreatedAt | Creation time |
+| UpdatedAt | Last modification time |
 
 Supported intent types:
 
@@ -315,7 +326,7 @@ Supported intent types:
 
 The intent type describes the purchasing objective rather than the execution mechanism.
 
-7.2. SearchIntent Lifecycle
+### 7.2. SearchIntent Lifecycle
 
 ```mermaid
 stateDiagram-v2
@@ -334,18 +345,19 @@ stateDiagram-v2
 
 Definitions:
 
-State	Meaning
-Draft	The intention is not ready for execution
-Active	The intention is eligible for scheduled or manual execution
-Paused	Automatic execution is suspended
-Completed	The purchasing objective has been fulfilled or closed
-Cancelled	The objective is no longer relevant
+| State | Meaning |
+| --- | --- |
+| Draft | The intention is not ready for execution |
+| Active | The intention is eligible for scheduled or manual execution |
+| Paused | Automatic execution is suspended |
+| Completed | The purchasing objective has been fulfilled or closed |
+| Cancelled | The objective is no longer relevant |
 
 An active intention may experience failed executions without changing its lifecycle state.
 
 Execution failures belong to execution management.
 
-7.3. SearchStrategy
+### 7.3. SearchStrategy
 
 Represents a plan for discovering offers satisfying a search intention.
 
@@ -366,7 +378,7 @@ A strategy must reference the revision of the search intention from which it was
 
 Strategies are versioned to support traceability and reproducibility.
 
-7.4. SearchQuery
+### 7.4. SearchQuery
 
 Represents a concrete search operation against a specific source.
 
@@ -388,7 +400,7 @@ Conceptual attributes:
 
 Source-specific query representations must not become part of the canonical search intention.
 
-7.5. SearchResult
+### 7.5. SearchResult
 
 Represents a relationship between a search execution and a discovered listing.
 
@@ -401,9 +413,9 @@ A listing may be discovered by:
 
 Search results must preserve these relationships without duplicating the listing itself.
 
-8. Marketplace Intelligence
+## 8. Marketplace Intelligence
 
-8.1. Source
+### 8.1. Source
 
 Represents an external provider of marketplace or retail information.
 
@@ -435,21 +447,22 @@ Not every source supports every capability.
 
 Technical access configuration and credentials are not part of the marketplace domain model.
 
-8.2. Listing
+### 8.2. Listing
 
 Represents a distinct commercial offer.
 
 Conceptual attributes:
 
-Attribute	Description
-ListingId	Internal stable identity
-SourceId	Originating source
-ExternalListingId	Source-provided identifier, when available
-CanonicalUrl	Preferred direct listing URL
-FirstSeenAt	First discovery time
-LastSeenAt	Most recent discovery time
-LatestObservation	Latest accepted observation reference
-Identification	Current product identification reference
+| Attribute | Description |
+| --- | --- |
+| ListingId | Internal stable identity |
+| SourceId | Originating source |
+| ExternalListingId | Source-provided identifier, when available |
+| CanonicalUrl | Preferred direct listing URL |
+| FirstSeenAt | First discovery time |
+| LastSeenAt | Most recent discovery time |
+| LatestObservation | Latest accepted observation reference |
+| Identification | Current product identification reference |
 
 A listing is independent of the search intention that discovered it.
 
@@ -457,7 +470,7 @@ Listing identity should be established using reliable source-specific identifier
 
 URL normalization may be used as a fallback when stable external identifiers are unavailable.
 
-8.3. ListingObservation
+### 8.3. ListingObservation
 
 Represents an immutable observation of a listing at a particular point in time.
 
@@ -483,19 +496,20 @@ The latest listing state may be represented as a projection derived from accepte
 
 Historical observations must not be overwritten when prices or descriptions change.
 
-8.4. AvailabilityObservation
+### 8.4. AvailabilityObservation
 
 Represents the result of an availability check.
 
 Availability states:
 
-State	Meaning
-Available	The source currently presents the offer as available
-Reserved	The source indicates temporary reservation
-Sold	The source explicitly indicates the item has been sold
-Removed	The listing has been explicitly removed
-Unavailable	The offer is confirmed unavailable without a more specific reason
-Unknown	Availability cannot be reliably established
+| State | Meaning |
+| --- | --- |
+| Available | The source currently presents the offer as available |
+| Reserved | The source indicates temporary reservation |
+| Sold | The source explicitly indicates the item has been sold |
+| Removed | The listing has been explicitly removed |
+| Unavailable | The offer is confirmed unavailable without a more specific reason |
+| Unknown | Availability cannot be reliably established |
 
 Availability observations include:
 
@@ -518,7 +532,7 @@ Examples:
 
 A failed verification attempt must not be interpreted as a confirmed removal or confirmed availability.
 
-8.5. Availability Freshness
+### 8.5. Availability Freshness
 
 Availability is time-sensitive.
 
@@ -535,7 +549,7 @@ Freshness is derived from observation age and applicable policy.
 
 It is not a permanent listing state.
 
-8.6. Listing Relationships
+### 8.6. Listing Relationships
 
 Multiple listings may represent the same physical item or equivalent commercial offer.
 
@@ -551,9 +565,9 @@ These relationships may be uncertain.
 
 The system must not automatically merge listings solely because they have similar titles, prices, or photographs.
 
-9. Product Intelligence
+## 9. Product Intelligence
 
-9.1. Product
+### 9.1. Product
 
 Represents a reusable canonical product identity.
 
@@ -578,7 +592,7 @@ Conceptual attributes:
 
 Products may be created before a matching marketplace listing is discovered.
 
-9.2. ProductVariant
+### 9.2. ProductVariant
 
 Represents a distinguishable configuration of a product.
 
@@ -603,7 +617,7 @@ Variant attributes may differ by category.
 
 The domain must not require every product to share a universal set of technical attributes.
 
-9.3. ProductIdentification
+### 9.3. ProductIdentification
 
 Represents an assessment linking a listing to a product or product variant.
 
@@ -633,7 +647,7 @@ A high model-generated confidence score alone is not sufficient evidence of corr
 
 A listing may have multiple identification candidates.
 
-9.4. ProductClaim
+### 9.4. ProductClaim
 
 Represents a statement about a product.
 
@@ -656,21 +670,22 @@ Claims may originate from manufacturers, retailers, independent reviews, user ob
 
 Conflicting claims must remain distinguishable until resolved.
 
-9.5. Evidence
+### 9.5. Evidence
 
 Represents traceable information supporting or contradicting a claim, observation, or assessment.
 
 Conceptual attributes:
 
-Attribute	Description
-EvidenceId	Stable identity
-SourceReference	Origin of the information
-RetrievedAt	Retrieval time
-PublishedAt	Publication time, when known
-ContentReference	Reference to relevant source content
-EvidenceType	Nature of the information
-Provenance	How the information was obtained
-Reliability	Contextual reliability assessment
+| Attribute | Description |
+| --- | --- |
+| EvidenceId | Stable identity |
+| SourceReference | Origin of the information |
+| RetrievedAt | Retrieval time |
+| PublishedAt | Publication time, when known |
+| ContentReference | Reference to relevant source content |
+| EvidenceType | Nature of the information |
+| Provenance | How the information was obtained |
+| Reliability | Contextual reliability assessment |
 
 Evidence types may include:
 
@@ -686,9 +701,9 @@ AI-generated text is not independent evidence.
 
 An AI agent may interpret evidence but must not replace its provenance.
 
-10. Deal Intelligence
+## 10. Deal Intelligence
 
-10.1. MarketValuation
+### 10.1. MarketValuation
 
 Represents an estimated market value for a product or variant within a defined market context.
 
@@ -712,7 +727,7 @@ A valuation based on asking prices must not be represented as a valuation based 
 
 The absence of sufficient comparable data must be represented explicitly.
 
-10.2. Deal
+### 10.2. Deal
 
 Represents a candidate purchasing opportunity.
 
@@ -728,27 +743,28 @@ The initial implementation will focus on individual listings.
 
 Bundle opportunities are a future extension.
 
-10.3. DealAssessment
+### 10.3. DealAssessment
 
 Represents an evaluation of a purchasing opportunity.
 
 Conceptual attributes:
 
-Attribute	Description
-DealAssessmentId	Stable identity
-DealId	Evaluated opportunity
-BuyerId	Relevant buyer
-SearchIntentId	Relevant purchasing intention, if applicable
-ListingObservationId	Listing state used for evaluation
-MarketValuationId	Relevant valuation, if available
-BuyerProfileRevision	Buyer context used for evaluation
-AssessmentPolicyVersion	Version of evaluation rules
-Dimensions	Individual evaluation results
-OverallScore	Optional aggregate score
-Confidence	Assessment confidence
-Explanation	Human-readable reasoning
-EvidenceReferences	Supporting evidence
-AssessedAt	Evaluation time
+| Attribute | Description |
+| --- | --- |
+| DealAssessmentId | Stable identity |
+| DealId | Evaluated opportunity |
+| BuyerId | Relevant buyer |
+| SearchIntentId | Relevant purchasing intention, if applicable |
+| ListingObservationId | Listing state used for evaluation |
+| MarketValuationId | Relevant valuation, if available |
+| BuyerProfileRevision | Buyer context used for evaluation |
+| AssessmentPolicyVersion | Version of evaluation rules |
+| Dimensions | Individual evaluation results |
+| OverallScore | Optional aggregate score |
+| Confidence | Assessment confidence |
+| Explanation | Human-readable reasoning |
+| EvidenceReferences | Supporting evidence |
+| AssessedAt | Evaluation time |
 
 Potential evaluation dimensions:
 
@@ -768,7 +784,7 @@ Evaluation dimensions may vary by product category.
 
 A universal fixed scoring formula is not a domain requirement.
 
-10.4. Constraint Evaluation
+### 10.4. Constraint Evaluation
 
 Each mandatory constraint should produce an explicit evaluation result:
 
@@ -781,7 +797,7 @@ An opportunity with a violated mandatory constraint cannot be presented as fully
 
 An opportunity with an unknown mandatory constraint may be presented for investigation, but not as a confirmed match.
 
-10.5. Assessment Validity
+### 10.5. Assessment Validity
 
 A deal assessment describes an opportunity using a particular set of inputs.
 
@@ -800,9 +816,9 @@ Historical assessments remain useful for traceability.
 
 Reassessment creates a new assessment rather than rewriting the previous decision.
 
-11. Discovery
+## 11. Discovery
 
-11.1. DiscoveryIntent
+### 11.1. DiscoveryIntent
 
 Represents a persistent exploration objective.
 
@@ -824,7 +840,7 @@ It may define:
 * Novelty preferences.
 * Autonomy limits.
 
-11.2. DiscoveryCandidate
+### 11.2. DiscoveryCandidate
 
 Represents a potentially interesting discovery.
 
@@ -838,7 +854,7 @@ A candidate may refer to:
 
 Discovery candidates do not necessarily have associated listings.
 
-11.3. Discovery Lifecycle
+### 11.3. Discovery Lifecycle
 
 ```mermaid
 stateDiagram-v2
@@ -864,9 +880,9 @@ Promotion must respect the buyer’s autonomy settings.
 
 Discovery must not create unbounded search expansion.
 
-12. Recommendations
+## 12. Recommendations
 
-12.1. Recommendation
+### 12.1. Recommendation
 
 Represents a decision to present an opportunity to a buyer.
 
@@ -884,7 +900,7 @@ Conceptual attributes:
 
 A recommendation is distinct from its delivery through a particular interface.
 
-12.2. Recommendation Eligibility
+### 12.2. Recommendation Eligibility
 
 A recommendation should satisfy the applicable recommendation policy.
 
@@ -900,7 +916,7 @@ Potential requirements include:
 
 Recommendations that fail availability requirements may remain accessible as research results but must not be presented as confirmed actionable opportunities.
 
-12.3. Recommendation Lifecycle
+### 12.3. Recommendation Lifecycle
 
 ```mermaid
 stateDiagram-v2
@@ -920,7 +936,7 @@ User reactions are recorded separately as feedback.
 
 A recommendation may receive multiple interactions without requiring a lifecycle transition for every interaction.
 
-12.4. Recommendation Deduplication
+### 12.4. Recommendation Deduplication
 
 The same unchanged opportunity should not repeatedly generate notifications.
 
@@ -936,9 +952,9 @@ Examples:
 
 Deduplication must consider both listing identity and recommendation context.
 
-13. Monitoring
+## 13. Monitoring
 
-13.1. Watch
+### 13.1. Watch
 
 Represents a persistent monitoring instruction.
 
@@ -965,7 +981,7 @@ Watch lifecycle:
 * Completed.
 * Cancelled.
 
-13.2. Schedule
+### 13.2. Schedule
 
 Represents the execution timing policy associated with a monitoring instruction.
 
@@ -978,7 +994,7 @@ A schedule may define:
 
 Scheduling implementation details are outside the domain model.
 
-13.3. Notification
+### 13.3. Notification
 
 Represents a message intended for delivery to the buyer.
 
@@ -1000,9 +1016,9 @@ Delivery attempts are separate from the logical notification.
 
 Retrying a delivery must not create a new purchasing opportunity.
 
-14. Feedback
+## 14. Feedback
 
-14.1. Feedback
+### 14.1. Feedback
 
 Represents a recorded user response.
 
@@ -1037,7 +1053,7 @@ Conceptual attributes:
 * Optional explanation.
 * CreatedAt.
 
-14.2. PreferenceInference
+### 14.2. PreferenceInference
 
 Represents a proposed preference derived from user feedback or interactions.
 
@@ -1063,13 +1079,13 @@ Inferred preferences must not silently override explicit user requirements.
 
 An isolated negative interaction must not automatically become a permanent exclusion.
 
-15. Execution Management
+## 15. Execution Management
 
 Execution management provides traceability and operational control.
 
 It is separate from purchasing objectives and commercial entities.
 
-15.1. WorkflowDefinition
+### 15.1. WorkflowDefinition
 
 Represents a versioned definition of a coordinated process.
 
@@ -1085,7 +1101,7 @@ Workflow definitions describe process identity and version.
 
 Their technical implementation belongs to the architecture.
 
-15.2. WorkflowRun
+### 15.2. WorkflowRun
 
 Represents an individual workflow execution.
 
@@ -1115,7 +1131,7 @@ Execution states:
 
 Partial success is meaningful when independent operations can complete despite failures elsewhere.
 
-15.3. SearchRun
+### 15.3. SearchRun
 
 Represents an execution of a search strategy or search intention.
 
@@ -1131,7 +1147,7 @@ A search run may record:
 
 A search run may be associated with a broader workflow run.
 
-15.4. AgentRun
+### 15.4. AgentRun
 
 Represents an individual execution of an AI agent.
 
@@ -1154,7 +1170,7 @@ Agent outputs are not automatically authoritative domain facts.
 
 They must pass applicable validation and domain acceptance rules.
 
-15.5. Execution Attempts
+### 15.5. Execution Attempts
 
 A logical operation may require multiple execution attempts.
 
@@ -1170,23 +1186,24 @@ Logical operations and execution attempts must remain distinguishable.
 
 Retries must not create duplicate business effects.
 
-16. Aggregate Boundaries
+## 16. Aggregate Boundaries
 
 The following aggregate boundaries are initial design candidates.
 
-Aggregate Root	Owned Concepts
-BuyerProfile	Preferences and default constraints
-OwnedItem	Ownership-specific attributes
-SearchIntent	Objective, constraints, preferences and lifecycle
-SearchStrategy	Versioned strategy and associated queries
-Listing	Listing identity and current references
-Product	Canonical identity and aliases
-ProductVariant	Variant identity and category-specific attributes
-Deal	Opportunity identity
-Recommendation	Presentation eligibility and lifecycle
-Watch	Monitoring target and conditions
-DiscoveryCandidate	Discovery proposal and lifecycle
-WorkflowRun	Logical execution state
+| Aggregate Root | Owned Concepts |
+| --- | --- |
+| BuyerProfile | Preferences and default constraints |
+| OwnedItem | Ownership-specific attributes |
+| SearchIntent | Objective, constraints, preferences and lifecycle |
+| SearchStrategy | Versioned strategy and associated queries |
+| Listing | Listing identity and current references |
+| Product | Canonical identity and aliases |
+| ProductVariant | Variant identity and category-specific attributes |
+| Deal | Opportunity identity |
+| Recommendation | Presentation eligibility and lifecycle |
+| Watch | Monitoring target and conditions |
+| DiscoveryCandidate | Discovery proposal and lifecycle |
+| WorkflowRun | Logical execution state |
 
 High-volume historical records should not require loading an entire aggregate.
 
@@ -1203,28 +1220,29 @@ Aggregate boundaries must be validated against actual consistency requirements d
 
 A conceptual relationship does not imply that one aggregate owns another.
 
-17. Value Objects
+## 17. Value Objects
 
 Candidate value objects include:
 
-Value Object	Responsibility
-Money	Amount and currency
-MoneyRange	Lower and upper monetary bounds
-PriceBreakdown	Known purchasing cost components
-ProductIdentifier	Manufacturer or model identifier
-ExternalIdentifier	Source-specific identity
-ListingUrl	Direct listing reference
-ProductCondition	Normalized condition classification
-Confidence	Bounded confidence representation
-EvidenceReference	Reference to supporting evidence
-ConstraintEvaluation	Result of evaluating a requirement
-MarketContext	Geographic and commercial valuation context
-TimeRange	Bounded temporal interval
-SearchPriority	Relative search importance
+| Value Object | Responsibility |
+| --- | --- |
+| Money | Amount and currency |
+| MoneyRange | Lower and upper monetary bounds |
+| PriceBreakdown | Known purchasing cost components |
+| ProductIdentifier | Manufacturer or model identifier |
+| ExternalIdentifier | Source-specific identity |
+| ListingUrl | Direct listing reference |
+| ProductCondition | Normalized condition classification |
+| Confidence | Bounded confidence representation |
+| EvidenceReference | Reference to supporting evidence |
+| ConstraintEvaluation | Result of evaluating a requirement |
+| MarketContext | Geographic and commercial valuation context |
+| TimeRange | Bounded temporal interval |
+| SearchPriority | Relative search importance |
 
 Value objects should represent domain semantics rather than merely wrap primitive values without adding meaning.
 
-17.1. Money
+### 17.1. Money
 
 Monetary values must include a currency.
 
@@ -1232,7 +1250,7 @@ Monetary comparisons across currencies require an explicit conversion context.
 
 Financial calculations must avoid binary floating-point representations where precision matters.
 
-17.2. PriceBreakdown
+### 17.2. PriceBreakdown
 
 A purchasing cost may include:
 
@@ -1247,7 +1265,7 @@ Unknown cost components must not be silently represented as zero.
 
 The system must distinguish a known total cost from an incomplete cost estimate.
 
-17.3. Confidence
+### 17.3. Confidence
 
 Confidence represents uncertainty associated with an assessment.
 
@@ -1255,41 +1273,42 @@ Confidence values must not be treated as calibrated probabilities unless calibra
 
 The meaning of confidence may depend on the assessment method and evaluation policy.
 
-18. Business Invariants
+## 18. Business Invariants
 
 The following invariants apply across the domain.
 
-ID	Invariant
-INV-001	A listing belongs to exactly one originating source
-INV-002	A listing may be associated with multiple search intentions
-INV-003	Product identity is independent of listing availability
-INV-004	Historical observations must not be silently overwritten
-INV-005	Every monetary value must include a currency
-INV-006	Failed verification does not establish availability
-INV-007	Stale availability must not be presented as recently verified
-INV-008	Mandatory constraints must not be silently relaxed
-INV-009	Unknown constraint satisfaction must not be represented as confirmed satisfaction
-INV-010	Explicit preferences take precedence over inferred preferences
-INV-011	AI-generated conclusions must remain distinguishable from source observations
-INV-012	Historical assessments must preserve their evaluation context
-INV-013	A recommendation must reference the opportunity it represents
-INV-014	Repeated execution must not create unintended duplicate business effects
-INV-015	A completed or cancelled search intention is not eligible for automatic execution
-INV-016	A paused search intention is not eligible for scheduled execution
-INV-017	Unsupported information must remain unknown
-INV-018	A discovery candidate must not bypass autonomy restrictions
-INV-019	Unknown purchasing costs must not be treated as zero
-INV-020	User feedback must not be silently converted into an explicit requirement
-INV-021	Asking prices must remain distinguishable from completed transaction prices
-INV-022	Similar listings must not be merged without sufficient identity evidence
-INV-023	Recommendation delivery must not imply a guarantee of product availability
-INV-024	A failed search execution must not automatically cancel its search intention
+| ID | Invariant |
+| --- | --- |
+| INV-001 | A listing belongs to exactly one originating source |
+| INV-002 | A listing may be associated with multiple search intentions |
+| INV-003 | Product identity is independent of listing availability |
+| INV-004 | Historical observations must not be silently overwritten |
+| INV-005 | Every monetary value must include a currency |
+| INV-006 | Failed verification does not establish availability |
+| INV-007 | Stale availability must not be presented as recently verified |
+| INV-008 | Mandatory constraints must not be silently relaxed |
+| INV-009 | Unknown constraint satisfaction must not be represented as confirmed satisfaction |
+| INV-010 | Explicit preferences take precedence over inferred preferences |
+| INV-011 | AI-generated conclusions must remain distinguishable from source observations |
+| INV-012 | Historical assessments must preserve their evaluation context |
+| INV-013 | A recommendation must reference the opportunity it represents |
+| INV-014 | Repeated execution must not create unintended duplicate business effects |
+| INV-015 | A completed or cancelled search intention is not eligible for automatic execution |
+| INV-016 | A paused search intention is not eligible for scheduled execution |
+| INV-017 | Unsupported information must remain unknown |
+| INV-018 | A discovery candidate must not bypass autonomy restrictions |
+| INV-019 | Unknown purchasing costs must not be treated as zero |
+| INV-020 | User feedback must not be silently converted into an explicit requirement |
+| INV-021 | Asking prices must remain distinguishable from completed transaction prices |
+| INV-022 | Similar listings must not be merged without sufficient identity evidence |
+| INV-023 | Recommendation delivery must not imply a guarantee of product availability |
+| INV-024 | A failed search execution must not automatically cancel its search intention |
 
-19. Domain Events
+## 19. Domain Events
 
 Candidate domain events include:
 
-Buyer Context
+### Buyer Context
 
 * BuyerProfileUpdated.
 * PreferenceConfirmed.
@@ -1297,7 +1316,7 @@ Buyer Context
 * OwnedItemRegistered.
 * OwnedItemStatusChanged.
 
-Search Management
+### Search Management
 
 * SearchIntentCreated.
 * SearchIntentActivated.
@@ -1307,7 +1326,7 @@ Search Management
 * SearchIntentCancelled.
 * SearchStrategyGenerated.
 
-Marketplace Intelligence
+### Marketplace Intelligence
 
 * ListingDiscovered.
 * ListingObservationRecorded.
@@ -1315,7 +1334,7 @@ Marketplace Intelligence
 * ListingAvailabilityChanged.
 * ListingVerificationFailed.
 
-Product Intelligence
+### Product Intelligence
 
 * ProductIdentified.
 * ProductIdentificationRevised.
@@ -1323,20 +1342,20 @@ Product Intelligence
 * ProductClaimDisputed.
 * ProductKnowledgeUpdated.
 
-Deal Intelligence
+### Deal Intelligence
 
 * MarketValuationCalculated.
 * DealAssessed.
 * DealAssessmentSuperseded.
 
-Discovery
+### Discovery
 
 * DiscoveryCandidateProposed.
 * DiscoveryCandidateAccepted.
 * DiscoveryCandidateRejected.
 * DiscoveryCandidatePromoted.
 
-Recommendations and Feedback
+### Recommendations and Feedback
 
 * RecommendationCreated.
 * RecommendationPresented.
@@ -1344,7 +1363,7 @@ Recommendations and Feedback
 * FeedbackRecorded.
 * PreferenceInferenceProposed.
 
-Monitoring
+### Monitoring
 
 * WatchActivated.
 * WatchConditionSatisfied.
@@ -1356,19 +1375,20 @@ Domain events describe meaningful business occurrences.
 
 They do not imply the use of event sourcing, a message broker, or distributed infrastructure.
 
-20. Temporal Semantics
+## 20. Temporal Semantics
 
 Grail must distinguish different kinds of time.
 
-Timestamp	Meaning
-CreatedAt	When an internal record was created
-PublishedAt	When external information was published
-ObservedAt	When information was observed
-RetrievedAt	When source content was retrieved
-AssessedAt	When an assessment was produced
-VerifiedAt	When a successful verification occurred
-RecordedAt	When an observation was persisted
-PresentedAt	When a recommendation was presented
+| Timestamp | Meaning |
+| --- | --- |
+| CreatedAt | When an internal record was created |
+| PublishedAt | When external information was published |
+| ObservedAt | When information was observed |
+| RetrievedAt | When source content was retrieved |
+| AssessedAt | When an assessment was produced |
+| VerifiedAt | When a successful verification occurred |
+| RecordedAt | When an observation was persisted |
+| PresentedAt | When a recommendation was presented |
 
 These timestamps are not interchangeable.
 
@@ -1383,7 +1403,7 @@ Temporal context is particularly important for:
 * Evidence validity.
 * Workflow reproducibility.
 
-21. Identity and Versioning
+## 21. Identity and Versioning
 
 Stable identities should be used for long-lived domain entities.
 
@@ -1404,11 +1424,11 @@ Execution records should reference the relevant versions used during execution.
 
 Reproducibility means preserving the decision context. It does not guarantee that a language model will produce identical output when executed again.
 
-22. MVP Domain Scope
+## 22. MVP Domain Scope
 
 The initial implementation should introduce only the concepts required for a complete purchasing workflow.
 
-Required Concepts
+### Required Concepts
 
 * BuyerProfile.
 * Preference.
@@ -1428,7 +1448,7 @@ Required Concepts
 
 Product identification may initially be represented using structured candidate information without requiring a complete canonical product catalog.
 
-Incremental Extensions
+### Incremental Extensions
 
 The following concepts may be introduced when justified by working functionality:
 
@@ -1445,7 +1465,7 @@ The following concepts may be introduced when justified by working functionality
 
 The conceptual domain model must not become a requirement to implement every entity before delivering the first useful feature.
 
-23. Example End-to-End Scenario
+## 23. Example End-to-End Scenario
 
 A buyer wants to replace an existing lightweight down jacket. The flow below runs an intent through the domain into a recommendation and feedback.
 
@@ -1470,7 +1490,7 @@ Two rules the scenario preserves:
 * Uncertainty is carried, not hidden — the product stays uncertain through the recommendation.
 * Feedback does not silently become a requirement — a design preference may be proposed, but existing mandatory requirements stay unchanged.
 
-24. Open Domain Questions
+## 24. Open Domain Questions
 
 The following questions require further validation:
 
@@ -1491,7 +1511,7 @@ The following questions require further validation:
 
 These questions should be resolved through implementation experience, source research, and architectural decision records.
 
-25. Domain North Star
+## 25. Domain North Star
 
 Grail transforms purchasing intentions and imperfect market observations into evidence-supported, personalized purchasing recommendations.
 

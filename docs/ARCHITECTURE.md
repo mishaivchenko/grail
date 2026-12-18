@@ -1,14 +1,21 @@
-Grail — System Architecture
+# Grail — System Architecture
 
-Metadata	Value
-Version	0.1.0
-Status	Draft
-Last updated	2026-12-17
-Related documents	PRODUCT_VISION.md, DOMAIN_MODEL.md, adr/README.md
-Architecture style	Modular Monolith
-Deployment strategy	Self-hosted first
+[Documentation map](README.md) · [Visual overview](diagrams/grail-overview.html)
 
-1. Purpose
+> Target architecture. See [local development](DEVELOPMENT.md) for the executable subset and [roadmap §33](ROADMAP.md#33-initial-execution-plan) for reduced first-monitor scope.
+
+**Jump to:** [Technology Stack](#5-technology-stack) · [Runtime Architecture](#7-runtime-architecture) · [Dependency Rules](#10-dependency-rules) · [Execution Architecture](#12-execution-architecture) · [Testing Strategy](#23-testing-strategy) · [Repository Structure](#24-repository-structure) · [Architecture Decision Records](#28-architecture-decision-records) · [Open Architectural Questions](#30-open-architectural-questions)
+
+| Metadata | Value |
+| --- | --- |
+| Version | 0.1.0 |
+| Status | Draft |
+| Last updated | 2026-12-18 |
+| Related documents | PRODUCT_VISION.md, DOMAIN_MODEL.md, adr/README.md |
+| Architecture style | Modular Monolith |
+| Deployment strategy | Self-hosted first |
+
+## 1. Purpose
 
 This document defines the architectural direction of Grail.
 
@@ -20,9 +27,9 @@ The document describes the intended architectural direction rather than requirin
 
 Individual architectural decisions and their rationale should be maintained as Architecture Decision Records.
 
-2. Architecture Drivers
+## 2. Architecture Drivers
 
-2.1. Functional Drivers
+### 2.1. Functional Drivers
 
 The architecture must support:
 
@@ -40,22 +47,23 @@ The architecture must support:
 * Local and remote language models.
 * Traceable workflow execution.
 
-2.2. Quality Attributes
+### 2.2. Quality Attributes
 
-Attribute	Architectural Objective
-Reliability	Recover from external failures without losing business state
-Maintainability	Preserve clear module responsibilities and dependency boundaries
-Extensibility	Add marketplaces, models, agents, and interfaces incrementally
-Observability	Explain what the system executed and why
-Testability	Validate business rules independently of external systems
-Data integrity	Preserve historical observations and assessment context
-Reproducibility	Preserve inputs, versions, and execution evidence
-Cost efficiency	Avoid unnecessary model calls and repeated research
-Security	Treat external content and AI-generated output as untrusted
-Privacy	Support local processing and controlled external disclosure
-Portability	Avoid unnecessary infrastructure and provider dependencies
+| Attribute | Architectural Objective |
+| --- | --- |
+| Reliability | Recover from external failures without losing business state |
+| Maintainability | Preserve clear module responsibilities and dependency boundaries |
+| Extensibility | Add marketplaces, models, agents, and interfaces incrementally |
+| Observability | Explain what the system executed and why |
+| Testability | Validate business rules independently of external systems |
+| Data integrity | Preserve historical observations and assessment context |
+| Reproducibility | Preserve inputs, versions, and execution evidence |
+| Cost efficiency | Avoid unnecessary model calls and repeated research |
+| Security | Treat external content and AI-generated output as untrusted |
+| Privacy | Support local processing and controlled external disclosure |
+| Portability | Avoid unnecessary infrastructure and provider dependencies |
 
-2.3. Initial Operational Constraints
+### 2.3. Initial Operational Constraints
 
 The initial system is expected to:
 
@@ -69,9 +77,9 @@ The initial system is expected to:
 
 Commercial-scale infrastructure is not an initial requirement.
 
-3. Architectural Principles
+## 3. Architectural Principles
 
-3.1. Modular Monolith First
+### 3.1. Modular Monolith First
 
 Grail will initially be implemented as a modular monolith (accepted decision — see ADR-0002 in docs/adr/).
 
@@ -83,7 +91,7 @@ A modular monolith does not require a single operating system process.
 
 Microservices may be introduced only when justified by measurable operational or organizational requirements.
 
-3.2. Deterministic First
+### 3.2. Deterministic First
 
 Deterministic software should be preferred whenever a task can be solved reliably without language models.
 
@@ -101,7 +109,7 @@ Examples include:
 
 AI should be used primarily for tasks involving ambiguity, interpretation, semantic reasoning, and incomplete information.
 
-3.3. Explicit Orchestration
+### 3.3. Explicit Orchestration
 
 Complex processes must be represented as explicit workflows.
 
@@ -119,7 +127,7 @@ The application controls:
 
 Agents may make bounded decisions within an explicitly defined execution context.
 
-3.4. Domain Independence
+### 3.4. Domain Independence
 
 Core business rules must remain independent of:
 
@@ -131,7 +139,7 @@ Core business rules must remain independent of:
 * Workflow engines.
 * Notification channels.
 
-3.5. Evidence-Based Intelligence
+### 3.5. Evidence-Based Intelligence
 
 AI-generated conclusions must reference available evidence when factual claims are required.
 
@@ -143,13 +151,13 @@ The system must distinguish:
 * AI-generated interpretations.
 * Accepted domain decisions.
 
-3.6. Progressive Complexity
+### 3.6. Progressive Complexity
 
 Architectural complexity must follow demonstrated requirements.
 
 The system should not introduce distributed infrastructure, specialized databases, or complex orchestration engines merely because they may become useful in the future.
 
-3.7. Failure Isolation
+### 3.7. Failure Isolation
 
 Failures in external systems must remain isolated whenever possible.
 
@@ -157,13 +165,13 @@ A failed marketplace query should not invalidate successful results from other s
 
 A failed model invocation should not corrupt previously accepted domain state.
 
-3.8. Human-Controlled Autonomy
+### 3.8. Human-Controlled Autonomy
 
 Autonomous behavior must remain bounded by explicit user policies.
 
 Agents must not independently expand their permissions, purchasing authority, execution budgets, or access to external systems.
 
-4. System Context
+## 4. System Context
 
 ```mermaid
 flowchart LR
@@ -193,42 +201,43 @@ Grail acts as an intelligence and monitoring layer.
 
 It does not own external marketplace transactions, seller accounts, payments, or product fulfillment.
 
-5. Technology Stack
+## 5. Technology Stack
 
-The following technology choices support the initial implementation. The primary language (Python) and primary persistence (PostgreSQL) are fixed by accepted decisions — see ADR-0001 and ADR-0003 in docs/adr/. The remaining choices are proposed and subject to compatibility validation during project initialization.
+Python and PostgreSQL are accepted decisions ([ADR-0001](adr/0001-primary-language.md), [ADR-0003](adr/0003-primary-persistence.md)). Python 3.13, uv, FastAPI, Pydantic settings, Uvicorn, pytest, Ruff, and Pyright are configured. HTTPX is a test dependency. PostgreSQL and other integrations are planned. The table describes the target stack. [pyproject.toml](../pyproject.toml) and [uv.lock](../uv.lock) define installed dependencies.
 
-Concern	Proposed Technology
-Primary language	Python
-Python runtime	Python 3.13, subject to compatibility validation
-Package and environment management	uv
-HTTP API	FastAPI
-Data validation	Pydantic v2
-Application configuration	pydantic-settings
-Persistence	PostgreSQL
-Database access	SQLAlchemy 2.x
-Database migrations	Alembic
-HTTP integrations	HTTPX
-Browser automation	Playwright
-Agent framework	PydanticAI
-Initial workflow orchestration	Explicit Python workflows
-Durable execution	PostgreSQL-backed execution records and job queue
-Local inference	Provider adapter for the available local model runtime
-Remote inference	Provider-specific adapters
-Structured logging	structlog
-Distributed tracing	OpenTelemetry
-Testing	pytest
-Integration testing	Testcontainers
-Formatting and linting	Ruff
-Static type checking	Pyright
-CI	GitHub Actions
-Deployment	Docker Compose
-Future agent interface	MCP
+| Concern | Proposed Technology |
+| --- | --- |
+| Primary language | Python |
+| Python runtime | Python 3.13, subject to compatibility validation |
+| Package and environment management | uv |
+| HTTP API | FastAPI |
+| Data validation | Pydantic v2 |
+| Application configuration | pydantic-settings |
+| Persistence | PostgreSQL |
+| Database access | SQLAlchemy 2.x |
+| Database migrations | Alembic |
+| HTTP integrations | HTTPX |
+| Browser automation | Playwright |
+| Agent framework | PydanticAI |
+| Initial workflow orchestration | Explicit Python workflows |
+| Durable execution | PostgreSQL-backed execution records and job queue |
+| Local inference | Provider adapter for the available local model runtime |
+| Remote inference | Provider-specific adapters |
+| Structured logging | structlog |
+| Distributed tracing | OpenTelemetry |
+| Testing | pytest |
+| Integration testing | Testcontainers |
+| Formatting and linting | Ruff |
+| Static type checking | Pyright |
+| CI | GitHub Actions |
+| Deployment | Docker Compose |
+| Future agent interface | MCP |
 
-Exact dependency versions must be selected and locked during project initialization.
+Existing dependencies are locked in [uv.lock](../uv.lock). Validate and lock additional dependencies when introduced.
 
 Framework selection must remain subject to compatibility, maintenance, licensing, and operational requirements.
 
-6. Logical Architecture
+## 6. Logical Architecture
 
 ```mermaid
 flowchart TB
@@ -287,11 +296,11 @@ The diagram describes logical runtime collaboration.
 
 Source-code dependencies must follow the dependency rules defined in this document.
 
-7. Runtime Architecture
+## 7. Runtime Architecture
 
-The initial deployment should support three logical runtime roles.
+The target design has three logical runtime roles. The first monitor combines scheduler and worker in one process, as scoped in [roadmap §33](ROADMAP.md#33-initial-execution-plan).
 
-7.1. API Process
+### 7.1. API Process
 
 Responsibilities:
 
@@ -304,7 +313,7 @@ Responsibilities:
 
 The API must not perform long-running marketplace searches or AI research synchronously within HTTP requests.
 
-7.2. Scheduler Process
+### 7.2. Scheduler Process
 
 Responsibilities:
 
@@ -316,7 +325,7 @@ Responsibilities:
 
 The scheduler must not execute marketplace searches or AI agents directly.
 
-7.3. Worker Process
+### 7.3. Worker Process
 
 Responsibilities:
 
@@ -330,7 +339,7 @@ Responsibilities:
 
 Multiple workers may eventually operate concurrently.
 
-7.4. Deployment Topology
+### 7.4. Deployment Topology
 
 ```mermaid
 flowchart TB
@@ -357,9 +366,9 @@ All runtime roles may initially share a single container image with different en
 
 A development configuration may combine roles within a single process where this does not compromise correctness.
 
-8. Module Boundaries
+## 8. Module Boundaries
 
-8.1. Buyer Context
+### 8.1. Buyer Context
 
 Owns:
 
@@ -371,7 +380,7 @@ Owns:
 
 Provides buyer context to search and recommendation use cases.
 
-8.2. Search Management
+### 8.2. Search Management
 
 Owns:
 
@@ -383,7 +392,7 @@ Owns:
 
 Does not implement marketplace-specific communication.
 
-8.3. Marketplace Intelligence
+### 8.3. Marketplace Intelligence
 
 Owns:
 
@@ -396,7 +405,7 @@ Owns:
 
 Marketplace-specific extraction and communication belong to integration adapters.
 
-8.4. Product Intelligence
+### 8.4. Product Intelligence
 
 Owns:
 
@@ -407,7 +416,7 @@ Owns:
 * Evidence references.
 * Product knowledge revisions.
 
-8.5. Deal Intelligence
+### 8.5. Deal Intelligence
 
 Owns:
 
@@ -417,7 +426,7 @@ Owns:
 * Constraint evaluation.
 * Assessment policies.
 
-8.6. Discovery
+### 8.6. Discovery
 
 Owns:
 
@@ -426,7 +435,7 @@ Owns:
 * Promotion rules.
 * Autonomous exploration boundaries.
 
-8.7. Recommendations
+### 8.7. Recommendations
 
 Owns:
 
@@ -435,7 +444,7 @@ Owns:
 * Recommendation lifecycle.
 * Recommendation deduplication.
 
-8.8. Monitoring
+### 8.8. Monitoring
 
 Owns:
 
@@ -444,7 +453,7 @@ Owns:
 * Monitoring conditions.
 * Notification requests.
 
-8.9. Feedback
+### 8.9. Feedback
 
 Owns:
 
@@ -452,7 +461,7 @@ Owns:
 * Feedback classification.
 * Preference inference proposals.
 
-8.10. Execution Management
+### 8.10. Execution Management
 
 Owns:
 
@@ -465,17 +474,19 @@ Owns:
 
 Execution management must not become the owner of unrelated business entities.
 
-9. Internal Module Architecture
+## 9. Internal Module Architecture
 
 Modules may use a pragmatic layered structure.
 
+```text
 module/
 ├── domain/
 ├── application/
 ├── infrastructure/
 └── public.py
+```
 
-Domain
+### Domain
 
 Contains:
 
@@ -486,7 +497,7 @@ Contains:
 * Domain-specific exceptions.
 * Domain events where justified.
 
-Application
+### Application
 
 Contains:
 
@@ -498,7 +509,7 @@ Contains:
 * Transaction boundaries.
 * Application result models.
 
-Infrastructure
+### Infrastructure
 
 Contains:
 
@@ -508,7 +519,7 @@ Contains:
 * Technical serialization.
 * Framework-specific implementations.
 
-Public Interface
+### Public Interface
 
 Defines the operations and data contracts that other modules may consume.
 
@@ -516,9 +527,9 @@ Internal module structures should remain proportional to actual complexity.
 
 Simple modules do not require every architectural layer to exist as a separate directory.
 
-10. Dependency Rules
+## 10. Dependency Rules
 
-10.1. Core Rules
+### 10.1. Core Rules
 
 1. Domain code must not import infrastructure implementations.
 2. Application code may depend on domain concepts and declared ports.
@@ -531,7 +542,7 @@ Simple modules do not require every architectural layer to exist as a separate d
 9. Circular module dependencies are prohibited.
 10. Framework-specific objects must not leak into core domain contracts.
 
-10.2. Dependency Direction
+### 10.2. Dependency Direction
 
 ```mermaid
 flowchart TD
@@ -550,7 +561,7 @@ flowchart TD
     Application --> Domain
 ```
 
-10.3. Dependency Injection
+### 10.3. Dependency Injection
 
 Dependencies should be supplied explicitly.
 
@@ -562,9 +573,9 @@ A dedicated dependency injection framework is not an initial requirement.
 
 Object construction and infrastructure wiring should be centralized within composition roots.
 
-11. Persistence Architecture
+## 11. Persistence Architecture
 
-11.1. Primary Database
+### 11.1. Primary Database
 
 PostgreSQL is the primary persistent storage system, fixed by an accepted decision (see ADR-0003 in docs/adr/).
 
@@ -587,7 +598,7 @@ A single database is sufficient for the initial architecture.
 
 Logical module ownership should be maintained even when modules share the same database.
 
-11.2. Data Access
+### 11.2. Data Access
 
 SQLAlchemy 2.x will provide database access.
 
@@ -597,7 +608,7 @@ Persistence models should be separated from domain models when their responsibil
 
 The system should avoid unnecessary mapping layers for trivial data structures.
 
-11.3. Transactions
+### 11.3. Transactions
 
 Application use cases define transaction boundaries.
 
@@ -613,7 +624,7 @@ Database transactions must not remain open while waiting for:
 
 External operations and database mutations should be coordinated through explicit workflow steps.
 
-11.4. Historical Data
+### 11.4. Historical Data
 
 Historical observations and assessments should be append-oriented.
 
@@ -623,7 +634,7 @@ This approach does not imply event sourcing.
 
 Historical records must preserve the context required to understand earlier decisions.
 
-11.5. Structured and Flexible Data
+### 11.5. Structured and Flexible Data
 
 Stable domain attributes should use explicit relational columns.
 
@@ -637,7 +648,7 @@ JSONB may be used for:
 
 JSONB should not replace relational modeling for core identities, lifecycle state, or important consistency constraints.
 
-11.6. Data Integrity
+### 11.6. Data Integrity
 
 Database-level constraints should enforce applicable invariants.
 
@@ -651,7 +662,7 @@ Examples:
 
 Application-level validation complements rather than replaces database constraints.
 
-11.7. Data Retention
+### 11.7. Data Retention
 
 Retention policies should distinguish:
 
@@ -664,23 +675,26 @@ Retention policies should distinguish:
 
 Retention periods should be determined through operational experience and source-specific restrictions.
 
-12. Execution Architecture
+## 12. Execution Architecture
 
-12.1. Execution Concepts
+First monitor scope: durable jobs, one background loop, and simple retry. Leases, `SKIP LOCKED`, and multiple workers are deferred until justified. See [ADR-0003](adr/0003-primary-persistence.md) and [roadmap §33](ROADMAP.md#33-initial-execution-plan).
+
+### 12.1. Execution Concepts
 
 The architecture distinguishes four execution concepts.
 
-Concept	Responsibility
-Schedule	Determines when execution becomes eligible
-Job	Represents a unit of work available to workers
-Workflow Run	Represents a logical coordinated execution
-Step Attempt	Represents an attempt to perform a workflow operation
+| Concept | Responsibility |
+| --- | --- |
+| Schedule | Determines when execution becomes eligible |
+| Job | Represents a unit of work available to workers |
+| Workflow Run | Represents a logical coordinated execution |
+| Step Attempt | Represents an attempt to perform a workflow operation |
 
 A scheduled search may create a job that starts or resumes a workflow run.
 
 A workflow run may contain multiple steps and execution attempts.
 
-12.2. Initial Job Queue
+### 12.2. Initial Job Queue
 
 The initial implementation should use PostgreSQL-backed durable jobs.
 
@@ -706,7 +720,7 @@ Job claiming must occur within a short transaction.
 
 Long-running execution occurs outside the claim transaction.
 
-12.3. Worker Leases
+### 12.3. Worker Leases
 
 Workers should claim jobs using time-limited leases.
 
@@ -723,7 +737,7 @@ Expired jobs may become eligible for recovery.
 
 Lease ownership must be validated before committing execution results where concurrent recovery could produce conflicting effects.
 
-12.4. Delivery Semantics
+### 12.4. Delivery Semantics
 
 The execution system should assume at-least-once processing.
 
@@ -737,7 +751,7 @@ Correctness should rely on:
 * Explicit execution state.
 * Safe retry behavior.
 
-12.5. Scheduling Semantics
+### 12.5. Scheduling Semantics
 
 The scheduler should support:
 
@@ -752,24 +766,25 @@ The initial system should coalesce missed periodic runs rather than replay every
 
 Overlapping execution of the same search intention should be prevented by default unless explicitly supported.
 
-12.6. Retry Policies
+### 12.6. Retry Policies
 
 Retries should depend on failure classification.
 
-Failure	Default Handling
-Temporary network failure	Retry with backoff
-Rate limiting	Respect source-specific retry guidance
-Temporary model failure	Retry within execution budget
-Invalid credentials	Stop and surface configuration error
-Unsupported source response	Record failure and investigate
-Invalid structured output	Bounded validation retry
-Domain invariant violation	Reject without automatic retry
-Cancelled operation	Stop execution
-CAPTCHA or access restriction	Record blocked state and apply source policy
+| Failure | Default Handling |
+| --- | --- |
+| Temporary network failure | Retry with backoff |
+| Rate limiting | Respect source-specific retry guidance |
+| Temporary model failure | Retry within execution budget |
+| Invalid credentials | Stop and surface configuration error |
+| Unsupported source response | Record failure and investigate |
+| Invalid structured output | Bounded validation retry |
+| Domain invariant violation | Reject without automatic retry |
+| Cancelled operation | Stop execution |
+| CAPTCHA or access restriction | Record blocked state and apply source policy |
 
 Retry policies should support bounded exponential backoff and jitter where appropriate.
 
-12.7. Cancellation
+### 12.7. Cancellation
 
 Cancellation should be cooperative.
 
@@ -779,7 +794,7 @@ Cancellation must not imply rollback of previously committed business observatio
 
 Already completed external operations may not be reversible.
 
-12.8. Workflow Engine Evolution
+### 12.8. Workflow Engine Evolution
 
 The initial implementation should use explicit Python workflows and a minimal durable execution mechanism.
 
@@ -804,9 +819,9 @@ The decision should consider:
 
 Grail must not attempt to build a general-purpose workflow engine as part of its initial scope.
 
-13. Workflow Architecture
+## 13. Workflow Architecture
 
-13.1. Workflow Responsibilities
+### 13.1. Workflow Responsibilities
 
 A workflow coordinates a business process across application operations and external integrations.
 
@@ -824,7 +839,7 @@ A workflow may:
 
 A workflow must not bypass domain invariants.
 
-13.2. Initial Search Workflow
+### 13.2. Initial Search Workflow
 
 ```mermaid
 flowchart TD
@@ -855,7 +870,7 @@ The first version may use manually defined search strategies and deterministic r
 
 AI components should be introduced incrementally.
 
-13.3. Intelligent Search Workflow
+### 13.3. Intelligent Search Workflow
 
 ```mermaid
 flowchart TD
@@ -895,7 +910,7 @@ The workflow should avoid expensive research for listings that fail inexpensive 
 
 Product research should be reused across compatible search executions.
 
-13.4. Partial Success
+### 13.4. Partial Success
 
 A workflow may complete partially when independent operations fail.
 
@@ -909,7 +924,7 @@ Successful observations remain valid.
 
 The execution result should communicate incomplete source coverage.
 
-13.5. Checkpointing
+### 13.5. Checkpointing
 
 Long-running workflows may persist completed step results.
 
@@ -919,9 +934,9 @@ Checkpoint persistence must include sufficient input and version context.
 
 Re-executing a completed step must not create unintended duplicate business effects.
 
-14. Agent Architecture
+## 14. Agent Architecture
 
-14.1. Agent Definition
+### 14.1. Agent Definition
 
 An agent is a bounded intelligence component that uses a language model and optionally approved tools to produce a validated result.
 
@@ -933,23 +948,24 @@ An agent is not:
 * An unrestricted autonomous actor.
 * A replacement for application services.
 
-14.2. Agent Responsibilities
+### 14.2. Agent Responsibilities
 
-Agent	Responsibility
-Intent Interpretation	Convert natural language into a proposed structured search intention
-Search Planner	Generate candidate products, sources, and search queries
-Product Identification	Identify products and variants from incomplete listing information
-Product Research	Collect and interpret product evidence
-Market Analysis	Interpret comparable market observations
-Deal Evaluation	Evaluate qualitative aspects of a purchasing opportunity
-Discovery	Explore relevant unfamiliar products and manufacturers
-Preference Inference	Propose preference updates based on feedback
+| Agent | Responsibility |
+| --- | --- |
+| Intent Interpretation | Convert natural language into a proposed structured search intention |
+| Search Planner | Generate candidate products, sources, and search queries |
+| Product Identification | Identify products and variants from incomplete listing information |
+| Product Research | Collect and interpret product evidence |
+| Market Analysis | Interpret comparable market observations |
+| Deal Evaluation | Evaluate qualitative aspects of a purchasing opportunity |
+| Discovery | Explore relevant unfamiliar products and manufacturers |
+| Preference Inference | Propose preference updates based on feedback |
 
 Not every responsibility requires a separate agent implementation.
 
 Responsibilities may initially be implemented as focused model-assisted operations.
 
-14.3. Agent Contracts
+### 14.3. Agent Contracts
 
 Every agent should define:
 
@@ -966,7 +982,7 @@ Every agent should define:
 
 Agents should return structured outputs rather than relying exclusively on unstructured text.
 
-14.4. Agent Execution Boundary
+### 14.4. Agent Execution Boundary
 
 ```mermaid
 flowchart LR
@@ -991,7 +1007,7 @@ flowchart LR
 
 Agent outputs must be validated before becoming accepted domain decisions.
 
-14.5. Agent Tools
+### 14.5. Agent Tools
 
 Tools should expose narrow capabilities.
 
@@ -1016,22 +1032,23 @@ Tools must not expose unrestricted:
 
 Mutating tools, when required, must invoke authorized application operations.
 
-14.6. Agent Autonomy Levels
+### 14.6. Agent Autonomy Levels
 
 Grail may support progressively increasing autonomy.
 
-Level	Behavior
-L0	Deterministic execution without model assistance
-L1	Single bounded model invocation
-L2	Tool-assisted agent with bounded execution
-L3	Explicit multi-agent workflow
-L4	Policy-constrained autonomous discovery
+| Level | Behavior |
+| --- | --- |
+| L0 | Deterministic execution without model assistance |
+| L1 | Single bounded model invocation |
+| L2 | Tool-assisted agent with bounded execution |
+| L3 | Explicit multi-agent workflow |
+| L4 | Policy-constrained autonomous discovery |
 
 The initial implementation should focus on L1 and L2.
 
 Higher autonomy levels require demonstrated reliability and operational controls.
 
-14.7. Multi-Agent Coordination
+### 14.7. Multi-Agent Coordination
 
 Agents should normally communicate through typed workflow results.
 
@@ -1041,9 +1058,9 @@ The default architecture should avoid unrestricted agent conversations and recur
 
 The workflow coordinator remains responsible for global execution state and budgets.
 
-15. Model Integration
+## 15. Model Integration
 
-15.1. Model Gateway
+### 15.1. Model Gateway
 
 Application intelligence components should use a provider-independent model integration boundary.
 
@@ -1061,7 +1078,7 @@ Potential capabilities include:
 
 Not all models or providers support every capability.
 
-15.2. Model Providers
+### 15.2. Model Providers
 
 The system should support local and remote inference through explicit adapters.
 
@@ -1076,7 +1093,7 @@ The exact integration mechanism for the local Kimi model requires validation.
 
 The system must not assume that every local model supports reliable structured output, tool calling, or multimodal input.
 
-15.3. Model Routing
+### 15.3. Model Routing
 
 Model selection should be based on:
 
@@ -1090,17 +1107,18 @@ Model selection should be based on:
 
 Example routing:
 
-Task	Candidate Strategy
-Basic classification	Local model
-Query expansion	Local model
-Structured extraction	Validated local or remote model
-Complex product research	Higher-capability model
-Ambiguous product identification	Multimodal model
-High-confidence deterministic calculation	No model
+| Task | Candidate Strategy |
+| --- | --- |
+| Basic classification | Local model |
+| Query expansion | Local model |
+| Structured extraction | Validated local or remote model |
+| Complex product research | Higher-capability model |
+| Ambiguous product identification | Multimodal model |
+| High-confidence deterministic calculation | No model |
 
 Model routing should initially use explicit configuration rather than an autonomous model-selection agent.
 
-15.4. Execution Budgets
+### 15.4. Execution Budgets
 
 Agent executions should support configurable limits.
 
@@ -1116,7 +1134,7 @@ Potential limits include:
 
 Budget exhaustion should produce an explicit execution outcome.
 
-15.5. Model Fallback
+### 15.5. Model Fallback
 
 Fallback models may be configured for temporary provider failures.
 
@@ -1129,9 +1147,9 @@ Fallback must respect:
 
 Fallback must not silently send local-only data to a remote provider.
 
-16. Marketplace Integration Architecture
+## 16. Marketplace Integration Architecture
 
-16.1. Source Adapter Boundary
+### 16.1. Source Adapter Boundary
 
 Each supported marketplace or retailer should have an independent adapter.
 
@@ -1147,7 +1165,7 @@ Potential capabilities:
 
 Adapters should declare their supported capabilities explicitly.
 
-16.2. Source Access Strategy
+### 16.2. Source Access Strategy
 
 Source access methods should be selected according to:
 
@@ -1163,7 +1181,7 @@ Browser automation should be used only where appropriate and permitted.
 
 Marketplace access feasibility must be validated before committing to a specific integration.
 
-16.3. Normalized Contracts
+### 16.3. Normalized Contracts
 
 Marketplace adapters should return typed observations containing:
 
@@ -1180,7 +1198,7 @@ Marketplace adapters should return typed observations containing:
 
 Adapters should not return ORM entities or modify business state directly.
 
-16.4. Source Isolation
+### 16.4. Source Isolation
 
 Each adapter should have independent:
 
@@ -1193,7 +1211,7 @@ Each adapter should have independent:
 
 A failure in one adapter must not prevent other adapters from operating.
 
-16.5. Browser Automation
+### 16.5. Browser Automation
 
 Playwright is proposed for integrations that require browser interaction.
 
@@ -1206,7 +1224,7 @@ Browser automation should:
 * Avoid unnecessary browser execution when HTTP retrieval is sufficient.
 * Respect applicable platform restrictions.
 
-16.6. Availability Verification
+### 16.6. Availability Verification
 
 Availability verification should be an explicit adapter operation.
 
@@ -1221,9 +1239,9 @@ A successful HTTP response alone must not establish availability.
 
 Verification results must include observation time and supporting evidence where practical.
 
-17. Evidence and Knowledge Architecture
+## 17. Evidence and Knowledge Architecture
 
-17.1. Evidence Provenance
+### 17.1. Evidence Provenance
 
 Evidence records should preserve:
 
@@ -1236,7 +1254,7 @@ Evidence records should preserve:
 
 Evidence should be linked to claims and assessments.
 
-17.2. Product Knowledge Reuse
+### 17.2. Product Knowledge Reuse
 
 Product knowledge should be reusable across:
 
@@ -1248,23 +1266,24 @@ Product knowledge should be reusable across:
 
 The system should avoid repeating research when sufficiently recent and relevant knowledge already exists.
 
-17.3. Knowledge Freshness
+### 17.3. Knowledge Freshness
 
 Knowledge freshness policies should depend on the type of information.
 
 Examples:
 
-Information	Expected Change Rate
-Product dimensions	Low
-Manufacturing specifications	Low
-Spare parts availability	Medium
-Product reputation	Medium
-Retail price	High
-Listing availability	Very high
+| Information | Expected Change Rate |
+| --- | --- |
+| Product dimensions | Low |
+| Manufacturing specifications | Low |
+| Spare parts availability | Medium |
+| Product reputation | Medium |
+| Retail price | High |
+| Listing availability | Very high |
 
 Freshness policies should not apply a universal expiration period to every kind of knowledge.
 
-17.4. Retrieval Strategy
+### 17.4. Retrieval Strategy
 
 Initial knowledge retrieval should use:
 
@@ -1278,9 +1297,9 @@ Semantic retrieval and vector search may be introduced when evaluated requiremen
 
 A dedicated vector database is not an initial dependency.
 
-18. API Architecture
+## 18. API Architecture
 
-18.1. REST API
+### 18.1. REST API
 
 FastAPI will expose application capabilities through a REST-oriented interface.
 
@@ -1298,7 +1317,7 @@ Initial resource candidates include:
 
 The exact API contract will be defined incrementally.
 
-18.2. Asynchronous Operations
+### 18.2. Asynchronous Operations
 
 Long-running operations should return an execution reference.
 
@@ -1310,13 +1329,13 @@ Location: /api/v1/workflow-runs/{runId}
 
 Clients should be able to inspect execution progress independently.
 
-18.3. Transport Models
+### 18.3. Transport Models
 
 HTTP request and response models should remain separate from persistence models.
 
 Transport validation does not replace domain validation.
 
-18.4. Error Responses
+### 18.4. Error Responses
 
 API errors should use a consistent machine-readable structure.
 
@@ -1331,7 +1350,7 @@ The API should distinguish:
 
 Internal implementation details and secrets must not be exposed.
 
-18.5. Additional Interfaces
+### 18.5. Additional Interfaces
 
 Future interfaces may include:
 
@@ -1342,9 +1361,9 @@ Future interfaces may include:
 
 These interfaces should reuse application use cases rather than implementing independent business logic.
 
-19. Events and Side Effects
+## 19. Events and Side Effects
 
-19.1. Domain Events
+### 19.1. Domain Events
 
 Domain events may represent meaningful business occurrences.
 
@@ -1358,7 +1377,7 @@ Examples:
 
 The presence of domain events does not require a distributed message broker.
 
-19.2. Transactional Side Effects
+### 19.2. Transactional Side Effects
 
 Operations that require reliable execution after a database transaction may use a transactional outbox or equivalent durable mechanism.
 
@@ -1373,7 +1392,7 @@ The initial durable job queue may satisfy some of these requirements when jobs a
 
 A separate outbox should be introduced only when needed.
 
-19.3. External Side Effects
+### 19.3. External Side Effects
 
 External side effects should use stable operation identities where possible.
 
@@ -1383,9 +1402,9 @@ Duplicate external effects may still occur when an external provider does not su
 
 Such limitations must be represented in the delivery design.
 
-20. Concurrency and Resource Management
+## 20. Concurrency and Resource Management
 
-20.1. Async I/O
+### 20.1. Async I/O
 
 Python asynchronous I/O should be used for operations that primarily wait on external systems.
 
@@ -1399,7 +1418,7 @@ Examples:
 
 CPU-bound operations should not block the application event loop.
 
-20.2. Bounded Concurrency
+### 20.2. Bounded Concurrency
 
 Concurrency limits should be configurable independently for:
 
@@ -1412,7 +1431,7 @@ Concurrency limits should be configurable independently for:
 
 The system must not create unbounded asynchronous tasks.
 
-20.3. Backpressure
+### 20.3. Backpressure
 
 Workers should claim work according to available execution capacity.
 
@@ -1420,15 +1439,15 @@ Large search results should be processed in bounded batches.
 
 The system should avoid loading unnecessary historical data into memory.
 
-20.4. Local Resource Constraints
+### 20.4. Local Resource Constraints
 
 Local inference and browser automation may compete for CPU and memory.
 
 Deployment configuration should support conservative concurrency limits appropriate to available hardware.
 
-21. Observability
+## 21. Observability
 
-21.1. Structured Logging
+### 21.1. Structured Logging
 
 Logs should use structured fields.
 
@@ -1445,21 +1464,22 @@ Relevant identifiers may include:
 
 Logs must not contain secrets or unnecessary personal data.
 
-21.2. Metrics
+### 21.2. Metrics
 
 Initial operational metrics should include:
 
-Area	Metrics
-Execution	Job duration, queue depth, retries, failures
-Scheduling	Scheduling delay, missed runs
-Marketplaces	Request success, latency, rate limiting
-Listings	Discovered, normalized, duplicated, verified
-Agents	Invocation count, latency, validation failures
-Models	Token usage, estimated cost, provider failures
-Recommendations	Created, suppressed, delivered
-Resources	Worker utilization, database connections
+| Area | Metrics |
+| --- | --- |
+| Execution | Job duration, queue depth, retries, failures |
+| Scheduling | Scheduling delay, missed runs |
+| Marketplaces | Request success, latency, rate limiting |
+| Listings | Discovered, normalized, duplicated, verified |
+| Agents | Invocation count, latency, validation failures |
+| Models | Token usage, estimated cost, provider failures |
+| Recommendations | Created, suppressed, delivered |
+| Resources | Worker utilization, database connections |
 
-21.3. Tracing
+### 21.3. Tracing
 
 OpenTelemetry may provide tracing across:
 
@@ -1472,7 +1492,7 @@ OpenTelemetry may provide tracing across:
 
 Trace correlation should remain available across asynchronous execution boundaries.
 
-21.4. Agent Execution Records
+### 21.4. Agent Execution Records
 
 Operational traces and persistent agent execution records serve different purposes.
 
@@ -1490,9 +1510,9 @@ Persistent records should preserve relevant decision context, including:
 
 The system should not depend on access to hidden model reasoning.
 
-22. Security and Privacy
+## 22. Security and Privacy
 
-22.1. Trust Boundaries
+### 22.1. Trust Boundaries
 
 The following inputs must be treated as untrusted:
 
@@ -1504,7 +1524,7 @@ The following inputs must be treated as untrusted:
 * Model-generated outputs.
 * Agent tool responses.
 
-22.2. Prompt Injection
+### 22.2. Prompt Injection
 
 External content may contain instructions intended to influence model behavior.
 
@@ -1521,7 +1541,7 @@ Security controls should include:
 
 Prompt instructions alone are not a sufficient security boundary.
 
-22.3. Network Security
+### 22.3. Network Security
 
 External retrieval should protect against unsafe destination access.
 
@@ -1534,7 +1554,7 @@ Relevant controls include:
 * Response size limits.
 * Approved source policies.
 
-22.4. Secret Management
+### 22.4. Secret Management
 
 Secrets must not be committed to source control.
 
@@ -1547,7 +1567,7 @@ Examples include:
 
 Initial deployments may use environment variables or mounted secret files.
 
-22.5. Data Disclosure
+### 22.5. Data Disclosure
 
 Model integrations must respect data disclosure policies.
 
@@ -1555,7 +1575,7 @@ Local-only information must not be sent to remote providers without authorizatio
 
 Buyer preferences and inventory information should be disclosed only when necessary for the task.
 
-22.6. Application Access
+### 22.6. Application Access
 
 The initial system should default to private access.
 
@@ -1563,7 +1583,7 @@ A publicly exposed deployment requires appropriate authentication, authorization
 
 Single-user operation does not remove the need for security boundaries.
 
-22.7. Purchasing Authority
+### 22.7. Purchasing Authority
 
 The system must not automatically:
 
@@ -1575,9 +1595,9 @@ The system must not automatically:
 
 These operations are outside the initial product scope.
 
-23. Testing Strategy
+## 23. Testing Strategy
 
-23.1. Unit Tests
+### 23.1. Unit Tests
 
 Unit tests should cover:
 
@@ -1592,7 +1612,7 @@ Unit tests should cover:
 
 Unit tests should not require external services.
 
-23.2. Integration Tests
+### 23.2. Integration Tests
 
 Integration tests should cover:
 
@@ -1607,7 +1627,7 @@ Integration tests should cover:
 
 Testcontainers may provide isolated PostgreSQL environments.
 
-23.3. Adapter Contract Tests
+### 23.3. Adapter Contract Tests
 
 Marketplace adapters should be tested against representative source fixtures.
 
@@ -1624,7 +1644,7 @@ Contract tests should cover:
 
 Live marketplace tests should be optional and subject to applicable access restrictions.
 
-23.4. Workflow Tests
+### 23.4. Workflow Tests
 
 Workflow tests should verify:
 
@@ -1637,7 +1657,7 @@ Workflow tests should verify:
 * Failure isolation.
 * Budget exhaustion.
 
-23.5. Agent Tests
+### 23.5. Agent Tests
 
 Agent tests should use controlled model responses where deterministic behavior is required.
 
@@ -1650,7 +1670,7 @@ Tests should validate:
 * Execution limits.
 * Domain acceptance rules.
 
-23.6. Agent Evaluations
+### 23.6. Agent Evaluations
 
 Agent quality should be measured using dedicated evaluation datasets.
 
@@ -1669,7 +1689,7 @@ Evaluation results should be associated with model, agent, and prompt versions.
 
 Model evaluations are distinct from deterministic unit tests.
 
-23.7. End-to-End Tests
+### 23.7. End-to-End Tests
 
 End-to-end tests should verify complete user scenarios.
 
@@ -1686,10 +1706,11 @@ The first scenario should cover:
 
 External model providers should not be mandatory for the baseline end-to-end test suite.
 
-24. Repository Structure
+## 24. Repository Structure
 
 The following structure represents the intended organization as the project evolves.
 
+```text
 grail/
 ├── .github/
 │   ├── workflows/
@@ -1767,14 +1788,15 @@ grail/
 ├── README.md
 ├── AGENTS.md
 └── CONTRIBUTING.md
+```
 
 Directories should be introduced when they acquire actual responsibilities.
 
 The repository must not be initialized with unnecessary empty architectural scaffolding.
 
-25. Development Standards
+## 25. Development Standards
 
-25.1. Python Standards
+### 25.1. Python Standards
 
 The project should use:
 
@@ -1789,7 +1811,7 @@ The project should use:
 
 Dynamic typing should not be used as a substitute for clear contracts.
 
-25.2. Code Quality
+### 25.2. Code Quality
 
 Ruff should enforce formatting and linting.
 
@@ -1797,7 +1819,7 @@ Pyright should enforce static type checking.
 
 Strict typing should be applied to application and domain code, with explicit exceptions for external libraries where necessary.
 
-25.3. Dependency Management
+### 25.3. Dependency Management
 
 Dependencies should be managed through pyproject.toml and locked with uv.
 
@@ -1811,7 +1833,7 @@ Dependency additions should consider:
 * Runtime compatibility.
 * Operational complexity.
 
-25.4. Continuous Integration
+### 25.4. Continuous Integration
 
 The initial CI pipeline should include:
 
@@ -1825,7 +1847,7 @@ The initial CI pipeline should include:
 
 Agent evaluations may run in separate workflows because they can require external models and additional execution budgets.
 
-25.5. AI-Assisted Development
+### 25.5. AI-Assisted Development
 
 Coding agents should follow repository-defined engineering instructions.
 
@@ -1842,9 +1864,9 @@ Agents should:
 
 Architecturally significant changes should require an ADR or an update to an existing decision.
 
-26. Deployment Architecture
+## 26. Deployment Architecture
 
-26.1. Initial Deployment
+### 26.1. Initial Deployment
 
 Docker Compose is proposed for the initial self-hosted deployment.
 
@@ -1857,7 +1879,7 @@ Candidate services:
 
 Local inference may run outside Docker when required by the host’s hardware acceleration or model runtime.
 
-26.2. Configuration
+### 26.2. Configuration
 
 Application configuration should be environment-driven and validated during startup.
 
@@ -1875,7 +1897,7 @@ Configuration categories may include:
 
 Invalid required configuration should fail startup explicitly.
 
-26.3. Health Checks
+### 26.3. Health Checks
 
 The application should expose appropriate health information.
 
@@ -1888,7 +1910,7 @@ Health checks should distinguish:
 
 Temporary unavailability of an optional external source should not necessarily make the entire application unready.
 
-26.4. Shutdown
+### 26.4. Shutdown
 
 Runtime processes should support graceful shutdown.
 
@@ -1896,7 +1918,7 @@ Workers should stop claiming new work and attempt to reach a safe execution boun
 
 Interrupted work should remain recoverable through durable execution state.
 
-26.5. Backup and Recovery
+### 26.5. Backup and Recovery
 
 PostgreSQL data should be backed up regularly.
 
@@ -1904,9 +1926,9 @@ Recovery procedures should be documented and tested.
 
 The system should distinguish valuable accumulated business knowledge from replaceable operational artifacts.
 
-27. Architecture Evolution
+## 27. Architecture Evolution
 
-Phase A — Foundation
+### Phase A — Foundation
 
 Establish:
 
@@ -1918,7 +1940,7 @@ Establish:
 * Testing infrastructure.
 * Basic API.
 
-Phase B — Deterministic Core
+### Phase B — Deterministic Core
 
 Establish:
 
@@ -1929,7 +1951,7 @@ Establish:
 * Availability verification.
 * Basic recommendations.
 
-Phase C — Reliable Execution
+### Phase C — Reliable Execution
 
 Introduce:
 
@@ -1940,7 +1962,7 @@ Introduce:
 * Execution history.
 * Recovery behavior.
 
-Phase D — Intelligence Foundation
+### Phase D — Intelligence Foundation
 
 Introduce:
 
@@ -1951,7 +1973,7 @@ Introduce:
 * Intent interpretation.
 * Search planning.
 
-Phase E — Agent Orchestration
+### Phase E — Agent Orchestration
 
 Introduce:
 
@@ -1962,7 +1984,7 @@ Introduce:
 * Bounded agent tools.
 * Execution budgets.
 
-Phase F — Deal Intelligence
+### Phase F — Deal Intelligence
 
 Introduce:
 
@@ -1971,7 +1993,7 @@ Introduce:
 * Advanced recommendation policies.
 * Historical comparisons.
 
-Phase G — Autonomous Discovery
+### Phase G — Autonomous Discovery
 
 Introduce:
 
@@ -1980,7 +2002,7 @@ Introduce:
 * Candidate promotion.
 * Feedback-driven personalization.
 
-Phase H — External Interfaces
+### Phase H — External Interfaces
 
 Introduce additional interfaces according to demonstrated user needs.
 
@@ -1992,52 +2014,37 @@ Potential interfaces include:
 
 Infrastructure evolution should follow actual operational requirements.
 
-28. Architecture Decision Records
+## 28. Architecture Decision Records
 
-Architectural decisions are recorded as Architecture Decision Records under docs/adr/; see docs/adr/README.md for the index, statuses, and process. Accepted ADRs are binding and this document reflects them. Identifiers listed below that are not yet accepted are planned and will be written and reviewed as the corresponding work is researched.
+The [ADR index](adr/README.md#index) owns decision identifiers and status. The [ADR process](adr/README.md) defines the lifecycle and template. Accepted decisions bind implementation. Proposed and reserved records await review.
 
-ADR	Decision	Status
-ADR-0001	Select Python as the primary implementation language	Accepted
-ADR-0002	Adopt modular monolith architecture	Accepted
-ADR-0003	Adopt PostgreSQL as primary persistence	Accepted
-ADR-0004	Establish module dependency and boundary rules	Reserved — not yet written
-ADR-0005	Marketplace data acquisition — deterministic adapters, not model-as-retriever	Accepted
-ADR-0006	Define durable background execution strategy	Planned
-ADR-0007	Select initial agent framework	Planned
-ADR-0008	Define model provider integration boundary	Planned
-ADR-0009	Define evidence and historical observation persistence	Planned
-ADR-0010	Define agent execution and autonomy policies	Planned
-ADR-0011	Define self-hosted deployment strategy	Planned
-ADR-0012	Define security and external content trust boundaries	Planned
+Future decision topics: module boundaries, durable execution, agent framework, model integration, evidence/history persistence, agent authority, deployment, and external-content trust boundaries. Assign identifiers when creating records and accept decisions after explicit review.
 
-ADRs should be created when the corresponding decision is researched and accepted.
+## 29. Architectural Risks
 
-A planned identifier does not imply the decision is finalized; consult the ADR index for current status.
+| Risk | Mitigation |
+| --- | --- |
+| Marketplace access is unreliable or restricted | Validate source feasibility before extensive implementation |
+| Excessive framework coupling | Keep domain and application contracts framework-independent |
+| Overengineered workflow infrastructure | Implement only required execution semantics |
+| Poor local model quality | Evaluate capabilities before assigning critical responsibilities |
+| Unbounded agent execution | Apply explicit budgets and restricted tools |
+| Duplicate processing | Use durable identities and idempotent operations |
+| Stale recommendations | Apply explicit freshness policies and final verification |
+| Unreliable product identification | Preserve uncertainty and evidence |
+| Excessive model costs | Filter early, cache knowledge, route models deliberately |
+| Weak module boundaries | Enforce public interfaces and dependency rules |
+| Local resource exhaustion | Bound concurrency and isolate runtime responsibilities |
+| Prompt injection | Restrict tools and validate all external content |
+| Accumulating historical data | Introduce measured retention policies |
+| Premature architecture complexity | Deliver incremental vertical slices |
 
-29. Architectural Risks
-
-Risk	Mitigation
-Marketplace access is unreliable or restricted	Validate source feasibility before extensive implementation
-Excessive framework coupling	Keep domain and application contracts framework-independent
-Overengineered workflow infrastructure	Implement only required execution semantics
-Poor local model quality	Evaluate capabilities before assigning critical responsibilities
-Unbounded agent execution	Apply explicit budgets and restricted tools
-Duplicate processing	Use durable identities and idempotent operations
-Stale recommendations	Apply explicit freshness policies and final verification
-Unreliable product identification	Preserve uncertainty and evidence
-Excessive model costs	Filter early, cache knowledge, route models deliberately
-Weak module boundaries	Enforce public interfaces and dependency rules
-Local resource exhaustion	Bound concurrency and isolate runtime responsibilities
-Prompt injection	Restrict tools and validate all external content
-Accumulating historical data	Introduce measured retention policies
-Premature architecture complexity	Deliver incremental vertical slices
-
-30. Open Architectural Questions
+## 30. Open Architectural Questions
 
 The following decisions require further investigation:
 
 * Which marketplace provides the most reliable permitted initial data access?
-* Which Python version provides the best dependency compatibility?
+* What additional dependency compatibility constraints arise beyond the current Python 3.13 baseline?
 * What capabilities does the available local model runtime expose?
 * How reliable are structured outputs from the local model?
 * Is PydanticAI the most appropriate initial agent framework?
@@ -2053,7 +2060,7 @@ The following decisions require further investigation:
 
 These questions should be resolved through focused technical spikes and ADRs.
 
-31. Architecture North Star
+## 31. Architecture North Star
 
 Grail should be a reliable software system that uses artificial intelligence deliberately.
 
