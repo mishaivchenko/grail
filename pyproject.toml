@@ -5,6 +5,7 @@ description = "Personal, self-hosted, AI-powered product discovery and deal inte
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.168.2",
+    "httpx>=0.29.0",
     "pydantic-settings>=2.16.4",
     "uvicorn[standard]>=0.58.0",
 ]
@@ -15,7 +16,6 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "httpx>=0.29.0",
     "pyright>=1.1.414",
     "pytest>=9.2.0",
     "ruff>=0.17.7",
@@ -37,6 +37,9 @@ pythonVersion = "3.13"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["-ra", "-q", "--strict-markers", "--strict-config"]
+markers = [
+    "anyio: run an async test via the anyio pytest plugin (asyncio backend).",
+]
 filterwarnings = [
     "error",
     # fastapi.testclient re-exports starlette's TestClient which emits a benign
