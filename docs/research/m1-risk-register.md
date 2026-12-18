@@ -90,6 +90,7 @@ Statuses here describe the **risk**, not the decisions — ADR lifecycle status 
 - **Description:** Over-confident or wrong product identification (and, downstream, fabricated market
   valuations) would mislead users.
 - **Status:** **Open** (design accepted; capability not yet built or evaluated).
+- **Tracking:** [#55](https://github.com/mishaivchenko/grail/issues/55) (milestone M6).
 - **Mitigation / decision:** ADR-0007 fixes the boundary — interpretation sits **behind validation**
   and never acquires facts; uncertainty and evidence are preserved rather than collapsed. Building
   and evaluating identification (comparables, explicit confidence) is later-milestone work; M1 only
@@ -133,6 +134,7 @@ Statuses here describe the **risk**, not the decisions — ADR lifecycle status 
 - **Description:** Listing text and other external content are untrusted; a model that can act on
   them could be steered into unintended tool use or fact fabrication.
 - **Status:** **Open** (boundary designed; agent surface not yet built).
+- **Tracking:** [#56](https://github.com/mishaivchenko/grail/issues/56) (milestone M6).
 - **Mitigation / decision:** ADR-0007's trust boundary — the model proposes, deterministic code
   disposes, only allow-listed tools execute, and external content is validated, never trusted. The
   thin-baseline recommendation (R6) keeps tool execution in Grail's own code. No agent reads live
@@ -162,6 +164,7 @@ Statuses here describe the **risk**, not the decisions — ADR lifecycle status 
 - **Description:** Accumulating raw source evidence and operational history grows unbounded without
   a retention policy, and accumulated product knowledge can be lost without backup.
 - **Status:** **Open** (policy not yet defined).
+- **Tracking:** [#57](https://github.com/mishaivchenko/grail/issues/57) (milestone M5).
 - **Mitigation / decision:** Introduce measured retention policies and backup/restore procedures.
   The persistence decision (ADR-0008) keeps all state in one Postgres store, which makes retention
   and backup a single-store concern; the concrete policies are a later-milestone decision (named in
