@@ -100,3 +100,13 @@ def test_active_and_removed_observations_share_one_external_id() -> None:
     assert active.external_id == LISTING_SKU
     assert removed.availability is Availability.REMOVED
     assert removed.external_id == active.external_id  # same listing, one identity
+
+
+def test_service_unavailable_propagates_http_status_error() -> None:
+    with (
+        _client_returning(503) as client,
+        pytest.raises(httpx.HTTPStatusError) as exc_info,
+    ):
+        client.get_observation(LISTING_URL)
+
+    assert exc_info.value.response.status_code == 503
