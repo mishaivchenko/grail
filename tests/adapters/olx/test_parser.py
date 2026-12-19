@@ -95,3 +95,32 @@ def test_listing_without_id_is_rejected() -> None:
     )
     with pytest.raises(ListingParseError):
         parse_listing(html, observed_at=OBSERVED_AT)
+
+
+def test_non_numeric_offer_price_is_parsed_as_none() -> None:
+    html = (
+        '<script type="application/ld+json">'
+        '{"@type":"Product","sku":"123","url":"https://www.olx.ua/d/x-ID1.html",'
+        '"name":"Example product","offers":{"@type":"Offer","price":"negotiable",'
+        '"priceCurrency":"UAH"}}'
+        "</script>"
+    )
+
+    obs = parse_listing(html, observed_at=OBSERVED_AT)
+
+    assert obs.price is None
+    assert obs.external_id == "123"
+    assert obs.title == "Example product"
+
+
+def test_missing_offer_price_is_parsed_as_none() -> None:
+    html = (
+        '<script type="application/ld+json">'
+        '{"@type":"Product","sku":"123","url":"https://www.olx.ua/d/x-ID1.html",'
+        '"name":"Example product","offers":{"@type":"Offer","priceCurrency":"UAH"}}'
+        "</script>"
+    )
+
+    obs = parse_listing(html, observed_at=OBSERVED_AT)
+
+    assert obs.price is None
