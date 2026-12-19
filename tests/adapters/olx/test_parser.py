@@ -57,6 +57,21 @@ def test_malformed_jsonld_block_is_skipped_not_fatal() -> None:
     assert obs.price == Decimal("10")
 
 
+def test_product_in_jsonld_array_is_parsed() -> None:
+    html = (
+        '<script type="application/ld+json">'
+        '[{"@type":"BreadcrumbList","name":"Category"},'
+        '{"@type":"Product","sku":"123","url":"https://www.olx.ua/d/x-ID1.html",'
+        '"name":"Example product"}]'
+        "</script>"
+    )
+
+    obs = parse_listing(html, observed_at=OBSERVED_AT)
+
+    assert obs.external_id == "123"
+    assert obs.title == "Example product"
+
+
 @pytest.mark.parametrize(
     ("url", "expected"),
     [
