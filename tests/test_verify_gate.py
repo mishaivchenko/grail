@@ -1,6 +1,7 @@
 """agent-verify.sh must fail (not print OK) when an adopted tool is unavailable."""
 
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -24,11 +25,8 @@ def test_gate_fails_when_ruff_missing(tmp_path: Path) -> None:
         "find",
         "python3",
     ):
-        resolved = subprocess.run(
-            ["command", "-v", tool], capture_output=True, text=True
-        )
-        target = resolved.stdout.strip()
-        if resolved.returncode == 0 and target.startswith("/"):
+        target = shutil.which(tool)
+        if target:
             os.symlink(target, shim / tool)
     result = subprocess.run(
         ["/bin/bash", str(GATE)],
