@@ -85,9 +85,13 @@ proposals. Otherwise emit a one-line "no change" verdict in the run output.
 
 Executed first, in order:
 
-- **F1 — Fix the verification gap.** The gate reported "ruff OK" while CI caught a
-  format drift (#52). Align the factory gate with CI (run `ruff format` parity / treat
-  format drift as a hard local failure). First live Retro test case.
+- **F1 — Fix the verification gap (in `grail`).** Root cause confirmed:
+  `grail/scripts/agent-verify.sh` guards ruff/pyright/pytest behind `command -v`, so any
+  invocation without the venv on `PATH` **silently skips** them and still prints
+  `[agent-verify] OK` — a false pass (the #52 symptom class). Fix: these tools are already
+  adopted (`pyproject.toml`), so the gate must **require** them and fail loudly when absent,
+  not skip. (import-linter stays conditional until `.importlinter` lands.) First live Retro
+  test case.
 - **F2 — Run-journal + per-cycle metrics.** A consumable per-run record (retries,
   rework, gate/CI outcomes, merge result, fallbacks). Fuel for Retro and for trend data.
 - **F3 — ADR-0010 (meta-loop authority).** Authorize the human-gated meta-loop. Define
