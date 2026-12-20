@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Aggregated verification run by the Stop harness hook and (later) CI.
-# Grows with the toolchain: documentation checks now; formatting, typing,
-# tests, and module-boundary checks activate automatically as they land.
+# Aggregated verification run by the Stop harness hook and CI.
+# Adopted tools (ruff, pyright, pytest) are REQUIRED: the gate fails loudly if
+# they are missing rather than silently skipping and reporting a false pass.
 set -uo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -11,7 +11,8 @@ fail=0
 echo "[agent-verify] documentation consistency"
 bash scripts/check-docs.sh || fail=1
 
-# --- The checks below are dormant until their tooling exists in the repo. ---
+echo "[agent-verify] required tools"
+bash scripts/require-tools.sh ruff pyright pytest || fail=1
 
 if command -v ruff >/dev/null 2>&1; then
   echo "[agent-verify] ruff format + lint"
@@ -25,6 +26,7 @@ if command -v pyright >/dev/null 2>&1 && [ -f pyproject.toml ]; then
 fi
 
 # import-linter enforces the domain -> application -> infrastructure rule (ADR-0002).
+# Conditional: not yet adopted (no .importlinter in the repo).
 if command -v lint-imports >/dev/null 2>&1 && [ -f .importlinter ]; then
   echo "[agent-verify] import-linter (module boundaries)"
   lint-imports || fail=1
