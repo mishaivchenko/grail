@@ -33,7 +33,10 @@ or `ci:`. Reference the issue in the body, such as `Refs #42`.
 
 - Keep the diff focused, reviewable, and traceable to an issue.
 - Explain changes, reasons, validation, limitations, and follow-up work.
-- Exclude unrelated refactoring and user changes. No force-push or auto-merge.
+- Exclude unrelated refactoring and user changes. No force-push. No auto-merge, except the
+  governed development factory orchestrator auto-merging low-risk product PRs per
+  [ADR-0006](docs/adr/0006-autonomous-development-factory.md); high-risk and all factory
+  self-changes require human merge ([ADR-0010](docs/adr/0010-factory-self-improvement-meta-loop.md)).
 - Documentation-only changes need only the applicable checklist items.
 
 ## Code quality

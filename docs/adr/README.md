@@ -127,3 +127,4 @@ Related ADRs, issues, documents, and external sources.
 | [0007](0007-model-integration-boundary.md) | Model integration boundary — interpretation behind validation, never fact acquisition | Accepted |
 | [0008](0008-persistence-strategy-confirmed.md) | Persistence strategy confirmed for M1 | Accepted |
 | [0009](0009-initial-marketplace-integration.md) | Initial marketplace integration — OLX via permitted public listing pages, ToS risk accepted | Accepted |
+| [0010](0010-factory-self-improvement-meta-loop.md) | Factory self-improvement meta-loop — human-gated authority | Accepted |

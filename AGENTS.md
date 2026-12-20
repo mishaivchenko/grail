@@ -144,7 +144,12 @@ dependencies through `pyproject.toml` and lock with uv once the project is initi
 
 - Keep changes focused and traceable to an issue; write meaningful commit messages.
 - Produce reviewable diffs; no unrelated refactoring mixed in.
-- No destructive Git operations without authorization; no force-push; no auto-merge.
+- No destructive Git operations without authorization; no force-push.
+- No auto-merge by interactive coding agents. The one exception is the governed development
+  factory orchestrator, which may auto-merge low-risk product PRs under the conditions in
+  [ADR-0006](docs/adr/0006-autonomous-development-factory.md); high-risk changes and all
+  factory self-changes still require human merge (see
+  [ADR-0010](docs/adr/0010-factory-self-improvement-meta-loop.md)).
 - Never modify unrelated user changes.
 
 ## Documentation

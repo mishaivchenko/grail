@@ -2030,6 +2030,11 @@ Infrastructure evolution should follow actual operational requirements.
 
 The [ADR index](adr/README.md#index) owns decision identifiers and status. The [ADR process](adr/README.md) defines the lifecycle and template. Accepted decisions bind implementation. Proposed and reserved records await review.
 
+The development factory that builds this product is a separate concern from the product
+architecture; its governance — authority boundaries, merge policy, and the human-gated
+self-improvement meta-loop — is recorded in [ADR-0006](adr/0006-autonomous-development-factory.md)
+and [ADR-0010](adr/0010-factory-self-improvement-meta-loop.md), not in this document.
+
 Future decision topics: module boundaries, durable execution, agent framework, evidence/history persistence, agent authority, deployment, and external-content trust boundaries. Assign identifiers when creating records and accept decisions after explicit review.
 
 ## 29. Architectural Risks
